@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#101D35" />
+  <title>FINANCE JOURNAL — Catat Keuanganmu, Pahami Kondisimu, Bangun Masa Depanmu</title>
+  <style>
+    :root {
+      --biru: #1677E8;
+      --biru-gelap: #101D35;
+      --putih: #FFFFFF;
+      --latar: #F5F8FC;
+      --kartu: #FFFFFF;
+      --teks: #101D35;
+      --teks-sekunder: #5A6A85;
+      --garis: #E3EAF3;
+      --hijau: #12995A;
+      --hijau-bg: rgba(18, 153, 90, 0.12);
+      --merah: #D93848;
+      --merah-bg: rgba(217, 56, 72, 0.12);
+      --oranye: #E67E15;
+      --oranye-bg: rgba(230, 126, 21, 0.13);
+      --bayangan: 0 4px 16px rgba(16, 29, 53, 0.05);
+      --radius: 16px;
+      --radius-kecil: 10px;
+    }
+
+    [data-theme="dark"] {
+      --biru: #3B8FF5;
+      --biru-gelap: #E8F0FF;
+      --putih: #162238;
+      --latar: #0B1220;
+      --kartu: #131D31;
+      --teks: #F0F5FF;
+      --teks-sekunder: #9BB0CE;
+      --garis: #233352;
+      --hijau: #22C57E;
+      --hijau-bg: rgba(34, 197, 126, 0.15);
+      --merah: #F25767;
+      --merah-bg: rgba(242, 87, 103, 0.15);
+      --oranye: #F5962C;
+      --oranye-bg: rgba(245, 150, 44, 0.16);
+      --bayangan: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--latar);
+      color: var(--teks);
+      line-height: 1.45;
+      padding-bottom: 84px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .kepala-aplikasi {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #101D35;
+      color: #FFFFFF;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 12px rgba(16, 29, 53, 0.16);
+    }
+
+    .judul-merek {
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .lencana-merek {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--biru);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .aksi-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tombol-header {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 30px;
+      white-space: nowrap;
+    }
+
+    .tombol-header.profil-aktif {
+      background: #1677E8;
+      border-color: #1677E8;
+    }
+
+    .wadah-utama {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
+    }
+
+    .halaman {
+      display: none;
+    }
+
+    .halaman.aktif {
+      display: block;
+    }
+
+    .kartu {
+      background: var(--kartu);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--bayangan);
+    }
+
+    .kartu-hero {
+      background: linear-gradient(135deg, #101D35 0%, #1677E8 100%);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .slogan-halus {
+      font-size: 0.76rem;
+      color: var(--teks-sekunder);
+      margin-bottom: 10px;
+    }
+
+    .judul-kartu {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin: 0 0 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .teks-redup {
+      color: var(--teks-sekunder);
+      font-size: 0.8rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kotak-metrik {
+      background: var(--latar);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius-kecil);
+      padding: 10px 11px;
+    }
+
+    .kartu-hero .kotak-metrik {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .label-metrik {
+      font-size: 0.74rem;
+      color: var(--teks-sekunder);
+    }
+
+    .kartu-hero .label-metrik {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .nilai-metrik {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .hijau { color: var(--hijau); }
+    .merah { color: var(--merah); }
+    .oranye { color: var(--oranye); }
+    .biru { color: var(--biru); }
+
+    .lencana {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .lencana-hijau { background: var(--hijau-bg); color: var(--hijau); }
+    .lencana-merah { background: var(--merah-bg); color: var(--merah); }
+    .lencana-oranye { background: var(--oranye-bg); color: var(--oranye); }
+    .lencana-biru { background: rgba(22, 119, 232, 0.14); color: var(--biru); }
+
+    .bilah-progres {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--garis);
+      overflow: hidden;
+      margin: 7px 0;
+    }
+
+    .isi-progres {
+      height: 100%;
+      background: var(--biru);
+      border-radius: 999px;
+      transition: width 0.35s ease, background 0.25s ease;
+    }
+
+    .tombol {
+      border: none;
+      border-radius: var(--radius-kecil);
+      padding: 10px 13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .tombol:active {
+      transform: scale(0.98);
+    }
+
+    .tombol:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .tombol-biru { background: var(--biru); color: #FFFFFF; }
+    .tombol-hijau { background: var(--hijau); color: #FFFFFF; }
+    .tombol-merah { background: var(--merah); color: #FFFFFF; }
+    .tombol-oranye { background: var(--oranye); color: #FFFFFF; }
+    .tombol-sekunder {
+      background: var(--latar);
+      color: var(--teks);
+      border: 1px solid var(--garis);
+    }
+    .tombol-kecil {
+      padding: 6px 10px;
+      min-height: 34px;
+      font-size: 0.76rem;
+    }
+
+    .baris-tombol {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .baris-tombol > .tombol {
+      flex: 1 1 135px;
+    }
+
+    .kelompok-input {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--teks);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-kecil);
+      border: 1px solid var(--garis);
+      background: var(--latar);
+      color: var(--teks);
+      font-size: 0.88rem;
+      min-height: 40px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--biru);
+      border-color: var(--biru);
+    }
+
+    .daftar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .item-baris {
+      background: var(--latar);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius-kecil);
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .item-atas {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* Diagram Donat Alokasi Aset Ala Triv */
+    .wadah-donat-triv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .kotak-svg-donat {
+      position: relative;
+      width: 168px;
+      height: 168px;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
+    .tengah-donat {
+      position: absolute;
+      inset: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .legenda-donat {
+      flex: 1 1 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .baris-legenda {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.81rem;
+    }
+
+    .titik-warna {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .ikon-aset-bulat {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.74rem;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .tingkat-target {
+      border: 1px solid var(--garis);
+      border-radius: var(--radius-kecil);
+      padding: 10px 12px;
+      background: var(--latar);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tingkat-target.tercapai {
+      border-color: var(--hijau);
+      background: var(--hijau-bg);
+    }
+
+    .tingkat-target.aktif {
+      border-color: var(--biru);
+      box-shadow: 0 0 0 2px rgba(22, 119, 232, 0.16);
+    }
+
+    .navigasi-bawah {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--kartu);
+      border-top: 1px solid var(--garis);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px env(safe-area-inset-bottom, 6px);
+      box-shadow: 0 -4px 16px rgba(16, 29, 53, 0.08);
+    }
+
+    .tombol-nav {
+      background: transparent;
+      border: none;
+      color: var(--teks-sekunder);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tombol-nav .ikon-nav {
+      font-size: 0.95rem;
+      line-height: 1.1;
+    }
+
+    .tombol-nav.aktif {
+      color: var(--biru);
+      background: rgba(22, 119, 232, 0.12);
+      font-weight: 800;
+    }
+
+    .modal-latar {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(16, 29, 53, 0.6);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-latar.tampil {
+      display: flex;
+    }
+
+    .lembar-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--kartu);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 18px 16px 28px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #101D35;
+      color: #FFFFFF;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.tampil {
+      display: block;
+    }
+
+    .tab-kecil {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .kotak-grafik {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    svg.grafik {
+      width: 100%;
+      height: 185px;
+      display: block;
+    }
+
+    @keyframes denyutPencapaian {
+      0% { transform: scale(0.97); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .animasi-target {
+      animation: denyutPencapaian 0.55s ease;
+    }
+  </style>
+</head>
+<body>
+  <header class="kepala-aplikasi">
+    <div class="judul-merek">
+      <span class="lencana-merek">FJ</span>
+      <span>FINANCE JOURNAL</span>
+    </div>
+    <div class="aksi-header">
+      <button class="tombol-header" onclick="toggleTema()" id="tombolTemaHeader">Gelap</button>
+      <button class="tombol-header" id="tombolProfilHeader" onclick="pindahHalaman('profil')">Profil</button>
+    </div>
+  </header>
+
+  <div class="toast" id="notifikasiToast"></div>
+
+  <main class="wadah-utama">
+    <div class="slogan-halus">Catat Keuanganmu, Pahami Kondisimu, Bangun Masa Depanmu</div>
+
+    <!-- ==================== 1. BERANDA ==================== -->
+    <section id="halaman-beranda" class="halaman aktif">
+      <div class="kartu kartu-hero">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:0.8rem; opacity:0.92;">Ringkasan Saldo &amp; Arus Kas Bulan Ini</span>
+          <span class="lencana" style="background:rgba(255,255,255,0.18); color:#fff;" id="labelBulanBeranda"></span>
+        </div>
+        <div style="font-size:1.5rem; font-weight:800; margin-bottom:10px;" id="berandaTotalSaldo">Rp0</div>
+        <div class="grid-2">
+          <div class="kotak-metrik">
+            <div class="label-metrik">Pemasukan Bulan Ini</div>
+            <div class="nilai-metrik" style="color:#63F5B0;" id="berandaPemasukanBulan">Rp0</div>
+          </div>
+          <div class="kotak-metrik">
+            <div class="label-metrik">Pengeluaran Bulan Ini</div>
+            <div class="nilai-metrik" style="color:#FF9AA4;" id="berandaPengeluaranBulan">Rp0</div>
+          </div>
+          <div class="kotak-metrik" style="grid-column: span 2;">
+            <div class="label-metrik">Arus Kas Bersih Bulan Ini</div>
+            <div class="nilai-metrik" id="berandaArusKasBulan">Rp0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu">
+          <span>Kesehatan Keuangan</span>
+          <span class="lencana lencana-biru" id="berandaStatusKesehatan">Belum Lengkap</span>
+        </div>
+        <div style="display:flex; align-items:baseline; gap:8px;">
+          <span style="font-size:1.7rem; font-weight:800;" id="berandaSkorKesehatan">0</span>
+          <span class="teks-redup">/ 100 poin</span>
+        </div>
+        <div class="bilah-progres"><div class="isi-progres" id="progresSkorKesehatan" style="width:0%"></div></div>
+        <p class="teks-redup" id="berandaKeteranganKesehatan" style="margin:6px 0;"></p>
+        <div style="font-size:0.8rem; font-weight:600; color:var(--biru);" id="berandaRekomendasiKesehatan"></div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu"><span>Ringkasan Kekayaan</span></div>
+        <div class="grid-2">
+          <div class="kotak-metrik">
+            <div class="label-metrik">Total Aset</div>
+            <div class="nilai-metrik" id="berandaTotalAset">Rp0</div>
+          </div>
+          <div class="kotak-metrik">
+            <div class="label-metrik">Total Aset Likuid</div>
+            <div class="nilai-metrik biru" id="berandaAsetLikuid">Rp0</div>
+          </div>
+          <div class="kotak-metrik">
+            <div class="label-metrik">Total Liabilitas</div>
+            <div class="nilai-metrik oranye" id="berandaTotalLiabilitas">Rp0</div>
+          </div>
+          <div class="kotak-metrik">
+            <div class="label-metrik">Kekayaan Bersih</div>
+            <div class="nilai-metrik" id="berandaKekayaanBersih">Rp0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu"><span>Dana Darurat &amp; Target Aset Likuid</span></div>
+        <div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+            <span>Dana Darurat</span>
+            <span id="berandaPersenDD">0%</span>
+          </div>
+          <div class="bilah-progres"><div class="isi-progres" id="progresDD" style="width:0%; background:var(--hijau);"></div></div>
+          <div class="teks-redup" id="berandaDetailDD">Saldo Rp0 dari target Rp0</div>
+        </div>
+        <div class="animasi-target" id="kotakTargetLikuidBeranda">
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+            <span id="berandaJudulTargetLikuid">Target Berikutnya: Target 1 (Rp10.000.000)</span>
+            <span id="berandaPersenTargetLikuid">0%</span>
+          </div>
+          <div class="bilah-progres"><div class="isi-progres" id="progresTargetLikuid" style="width:0%;"></div></div>
+          <div class="teks-redup" id="berandaDetailTargetLikuid">Aset likuid Rp0 • Kekurangan Rp10.000.000</div>
+        </div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu">
+          <span>Riwayat Transaksi Terbaru</span>
+          <select id="periodeBeranda" onchange="renderSemua()" style="width:auto; min-height:34px; padding:4px 8px; font-size:0.76rem;">
+            <option value="hari_ini">Hari ini</option>
+            <option value="minggu_ini">Minggu ini</option>
+            <option value="bulan_ini" selected>Bulan ini</option>
+            <option value="tahun_ini">Tahun ini</option>
+            <option value="rentang">Pilih tanggal sendiri</option>
+          </select>
+        </div>
+        <div id="wadahRentangBeranda" class="grid-2" style="display:none; margin-bottom:10px;">
+          <div>
+            <label>Dari Tanggal</label>
+            <input type="date" id="tglMulaiBeranda" onchange="renderSemua()" />
+          </div>
+          <div>
+            <label>Sampai Tanggal</label>
+            <input type="date" id="tglAkhirBeranda" onchange="renderSemua()" />
+          </div>
+        </div>
+        <div class="daftar-item" id="daftarTransaksiBeranda"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. TRANSAKSI ==================== -->
+    <section id="halaman-transaksi" class="halaman">
+      <div class="kartu">
+        <div class="baris-tombol">
+          <button class="tombol tombol-hijau" onclick="bukaModalTransaksi('pemasukan')">+ TAMBAH PEMASUKAN</button>
+          <button class="tombol tombol-merah" onclick="bukaModalTransaksi('pengeluaran')">− TAMBAH PENGELUARAN</button>
+        </div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu"><span>Filter &amp; Pencarian Transaksi</span></div>
+        <div class="kelompok-input">
+          <input type="search" id="cariTransaksi" placeholder="Cari catatan, kategori, atau jenis..." oninput="renderTransaksi()" />
+        </div>
+        <div class="grid-2">
+          <div class="kelompok-input">
+            <label>Filter Kategori</label>
+            <select id="filterKategoriTransaksi" onchange="renderTransaksi()"></select>
+          </div>
+          <div class="kelompok-input">
+            <label>Filter Jenis</label>
+            <select id="filterJenisTransaksi" onchange="renderTransaksi()">
+              <option value="semua">Semua Jenis</option>
+              <option value="pemasukan">Pemasukan</option>
+              <option value="pengeluaran">Pengeluaran</option>
+              <option value="transfer">Transfer Antar-Akun</option>
+            </select>
+          </div>
+          <div class="kelompok-input">
+            <label>Dari Tanggal</label>
+            <input type="date" id="filterTglAwal" onchange="renderTransaksi()" />
+          </div>
+          <div class="kelompok-input">
+            <label>Sampai Tanggal</label>
+            <input type="date" id="filterTglAkhir" onchange="renderTransaksi()" />
+          </div>
+        </div>
+      </div>
+
+          <div class="kartu">
+        <div class="judul-kartu">
+          <span>Riwayat Transaksi</span>
+          <span class="teks-redup" id="jumlahHasilTransaksi">0 data</span>
+        </div>
+        <div class="daftar-item" id="daftarTransaksiLengkap"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ASET (PORTOFOLIO + DONAT + API) ==================== -->
+    <section id="halaman-aset" class="halaman">
+      <div class="kartu kartu-hero">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span style="font-size:0.8rem; opacity:0.92;">Portofolio &amp; Total Aset</span>
+          <button class="tombol-header" id="tombolSinkronSemuaHarga" onclick="perbaruiSemuaHargaAPI()">↻ Sinkron Harga API</button>
+        </div>
+        <div style="font-size:1.45rem; font-weight:800; margin:6px 0 10px;" id="portofolioTotalNilaiHero">Rp0</div>
+        <div class="grid-2">
+          <div class="kotak-metrik">
+            <div class="label-metrik">Total Modal Pembelian</div>
+            <div class="nilai-metrik" id="portofolioTotalModal">Rp0</div>
+          </div>
+          <div class="kotak-metrik">
+            <div class="label-metrik">Keuntungan / Kerugian</div>
+            <div class="nilai-metrik" id="portofolioUntungRugi">Rp0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagram Donat Alokasi Aset Ala Triv -->
+      <div class="kartu">
+        <div class="judul-kartu">
+          <span>Alokasi Aset</span>
+          <span class="teks-redup" id="statusKursUsdIdr">Kurs USD: -</span>
+        </div>
+        <div class="wadah-donat-triv">
+          <div class="kotak-svg-donat">
+            <svg id="svgDonatAlokasi" width="168" height="168" viewBox="0 0 168 168"></svg>
+            <div class="tengah-donat">
+              <span class="teks-redup" style="font-size:0.68rem;">Total Portofolio</span>
+              <strong style="font-size:0.78rem; line-height:1.2;" id="tengahDonatNilai">Rp0</strong>
+            </div>
+          </div>
+          <div class="legenda-donat" id="legendaDonatAlokasi"></div>
+        </div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu">
+          <span>Kepemilikan Aset</span>
+          <div style="display:flex; gap:6px;">
+            <button class="tombol tombol-kecil tombol-sekunder" onclick="bukaModalPantauan()">+ Pantauan</button>
+            <button class="tombol tombol-kecil tombol-biru" onclick="bukaModalAset()">+ Aset</button>
+          </div>
+        </div>
+        <div class="kelompok-input">
+          <select id="filterKelasAset" onchange="renderAsetDanPortofolio()">
+            <option value="semua">Seluruh Aset</option>
+            <option value="kripto">Kripto (CoinGecko / Coinbase)</option>
+            <option value="saham">Saham (Yahoo Finance)</option>
+            <option value="etf">ETF (Yahoo Finance)</option>
+            <option value="emas">Emas (Yahoo Finance)</option>
+            <option value="lainnya">Aset Lainnya</option>
+          </select>
+        </div>
+        <div class="daftar-item" id="daftarAset"></div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu">
+          <span>Daftar Pantauan Aset</span>
+          <button class="tombol tombol-kecil tombol-sekunder" onclick="perbaruiHargaPantauanAPI()">↻ Update Pantauan</button>
+        </div>
+        <div class="daftar-item" id="daftarPantauan"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ANALISIS ==================== -->
+    <section id="halaman-analisis" class="halaman">
+      <div class="kartu">
+        <div class="judul-kartu"><span>Arus Kas &amp; Perbandingan Periode</span></div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="kotak-metrik">
+            <div class="label-metrik">Total Pemasukan</div>
+            <div class="nilai-metrik hijau" id="analisisTotalMasuk">Rp0</div>
+          </div>
+          <div class="kotak-metrik">
+            <div class="label-metrik">Total Pengeluaran</div>
+            <div class="nilai-metrik merah" id="analisisTotalKeluar">Rp0</div>
+          </div>
+          <div class="kotak-metrik" style="grid-column:span 2;">
+            <div class="label-metrik">Arus Kas Bersih (Pemasukan − Pengeluaran)</div>
+            <div class="nilai-metrik" id="analisisArusKasBersih">Rp0</div>
+          </div>
+        </div>
+        <div class="tab-kecil">
+          <button class="tombol tombol-kecil tombol-biru" id="btnGrafikHarian" onclick="gantiModeGrafikArusKas('harian')">Grafik Harian</button>
+          <button class="tombol tombol-kecil tombol-sekunder" id="btnGrafikBulanan" onclick="gantiModeGrafikArusKas('bulanan')">Grafik Bulanan</button>
+        </div>
+        <div class="kotak-grafik">
+          <svg id="svgGrafikArusKas" class="grafik" viewBox="0 0 600 185"></svg>
+        </div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu"><span>Rincian Skor Kesehatan Keuangan (0–100)</span></div>
+        <div id="rincianSkorKesehatan" class="daftar-item"></div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu"><span>Analisis &amp; Wawasan Otomatis</span></div>
+        <div id="daftarWawasanOtomatis" class="daftar-item"></div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu"><span>Laporan Keuangan &amp; Ekspor</span></div>
+        <div class="grid-2">
+          <div class="kelompok-input">
+            <label>Periode Laporan</label>
+            <select id="jenisPeriodeLaporan" onchange="renderLaporan()">
+              <option value="harian">Laporan Harian</option>
+              <option value="mingguan">Laporan Mingguan</option>
+              <option value="bulanan" selected>Laporan Bulanan</option>
+              <option value="tahunan">Laporan Tahunan</option>
+              <option value="khusus">Laporan Periode Khusus</option>
+            </select>
+          </div>
+          <div class="kelompok-input">
+            <label>Topik Laporan</label>
+            <select id="topikLaporan" onchange="renderLaporan()">
+              <option value="arus_kas">Arus Kas</option>
+              <option value="pemasukan">Pemasukan</option>
+              <option value="pengeluaran">Pengeluaran</option>
+              <option value="anggaran">Anggaran</option>
+              <option value="aset">Aset &amp; Portofolio</option>
+              <option value="liabilitas">Liabilitas</option>
+              <option value="kekayaan_bersih">Kekayaan Bersih</option>
+              <option value="dana_darurat">Dana Darurat</option>
+              <option value="kesehatan_keuangan">Kesehatan Keuangan</option>
+              <option value="target_likuid">Target Aset Likuid</option>
+            </select>
+          </div>
+        </div>
+        <div id="wadahRentangLaporan" class="grid-2" style="display:none; margin-bottom:10px;">
+          <div>
+            <label>Tanggal Mulai</label>
+            <input type="date" id="tglLaporanMulai" onchange="renderLaporan()" />
+          </div>
+          <div>
+            <label>Tanggal Selesai</label>
+            <input type="date" id="tglLaporanSelesai" onchange="renderLaporan()" />
+          </div>
+        </div>
+        <div class="item-baris" id="ringkasanLaporanKotak" style="margin-bottom:10px;"></div>
+        <div class="baris-tombol">
+          <button class="tombol tombol-biru" onclick="eksporLaporanCSV()">Ekspor CSV</button>
+          <button class="tombol tombol-sekunder" onclick="eksporLaporanCetakPDF()">Cetak / Simpan PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. KEUANGAN ==================== -->
+    <section id="halaman-keuangan" class="halaman">
+      <div class="tab-kecil">
+        <button class="tombol tombol-kecil tombol-biru" id="subtab-akun" onclick="gantiSubtabKeuangan('akun')">Akun &amp; Transfer</button>
+        <button class="tombol tombol-kecil tombol-sekunder" id="subtab-liabilitas" onclick="gantiSubtabKeuangan('liabilitas')">Liabilitas</button>
+        <button class="tombol tombol-kecil tombol-sekunder" id="subtab-darurat" onclick="gantiSubtabKeuangan('darurat')">Dana Darurat</button>
+        <button class="tombol tombol-kecil tombol-sekunder" id="subtab-anggaran" onclick="gantiSubtabKeuangan('anggaran')">Anggaran</button>
+        <button class="tombol tombol-kecil tombol-sekunder" id="subtab-target" onclick="gantiSubtabKeuangan('target')">Target Likuid</button>
+        <button class="tombol tombol-kecil tombol-sekunder" id="subtab-perjalanan" onclick="gantiSubtabKeuangan('perjalanan')">Kekayaan</button>
+      </div>
+
+      <div id="panel-akun" class="panel-keuangan">
+        <div class="kartu">
+          <div class="judul-kartu">
+            <span>Akun Kas, Bank &amp; Dompet Digital</span>
+            <div style="display:flex; gap:6px;">
+              <button class="tombol tombol-kecil tombol-sekunder" onclick="bukaModalTransfer()">Transfer</button>
+              <button class="tombol tombol-kecil tombol-biru" onclick="bukaModalAkun()">+ Akun</button>
+            </div>
+          </div>
+          <div class="daftar-item" id="daftarAkun"></div>
+        </div>
+      </div>
+
+      <div id="panel-liabilitas" class="panel-keuangan" style="display:none;">
+        <div class="kartu">
+          <div class="judul-kartu">
+            <span>Liabilitas &amp; Cicilan</span>
+            <button class="tombol tombol-kecil tombol-oranye" onclick="bukaModalLiabilitas()">+ Kewajiban</button>
+          </div>
+          <div class="kotak-metrik" style="margin-bottom:10px;">
+            <div class="label-metrik">Total Sisa Kewajiban</div>
+            <div class="nilai-metrik oranye" id="totalSisaLiabilitas">Rp0</div>
+          </div>
+          <div class="daftar-item" id="daftarLiabilitas"></div>
+        </div>
+      </div>
+
+      <div id="panel-darurat" class="panel-keuangan" style="display:none;">
+        <div class="kartu">
+          <div class="judul-kartu"><span>Dana Darurat</span></div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="kotak-metrik">
+              <div class="label-metrik">Saldo Dana Darurat</div>
+              <div class="nilai-metrik hijau" id="ddSaldo">Rp0</div>
+            </div>
+            <div class="kotak-metrik">
+              <div class="label-metrik">Target Dana Darurat</div>
+              <div class="nilai-metrik" id="ddTarget">Rp0</div>
+            </div>
+            <div class="kotak-metrik">
+              <div class="label-metrik">Kekurangan Menuju Target</div>
+              <div class="nilai-metrik oranye" id="ddKekurangan">Rp0</div>
+            </div>
+            <div class="kotak-metrik">
+              <div class="label-metrik">Daya Tahan (Bulan)</div>
+              <div class="nilai-metrik biru" id="ddDayaTahan">0,0 bulan</div>
+            </div>
+          </div>
+          <div class="kelompok-input">
+            <label>Pengaturan Target (Rp) &amp; Pengeluaran Wajib Bulanan (Rp)</label>
+            <div class="grid-2">
+              <input type="number" id="inputTargetDD" placeholder="Target (Rp)" min="0" />
+              <input type="number" id="inputWajibBulananDD" placeholder="Wajib/bln (Rp)" min="0" />
+            </div>
+            <button class="tombol tombol-kecil tombol-sekunder" style="margin-top:8px;" onclick="simpanPengaturanDanaDarurat()">Simpan Pengaturan</button>
+          </div>
+          <div class="baris-tombol" style="margin-bottom:10px;">
+            <button class="tombol tombol-hijau" onclick="bukaModalMutasiDD('tambah')">+ Tambah Dana Darurat</button>
+            <button class="tombol tombol-oranye" onclick="bukaModalMutasiDD('tarik')">− Tarik Dana Darurat</button>
+          </div>
+          <div class="judul-kartu"><span>Riwayat Dana Darurat</span></div>
+          <div class="daftar-item" id="riwayatDanaDarurat"></div>
+        </div>
+      </div>
+
+      <div id="panel-anggaran" class="panel-keuangan" style="display:none;">
+        <div class="kartu">
+          <div class="judul-kartu">
+            <span>Perencanaan Anggaran Bulanan</span>
+            <button class="tombol tombol-kecil tombol-biru" onclick="bukaModalAnggaran()">+ Atur Anggaran</button>
+          </div>
+          <div class="daftar-item" id="daftarAnggaran"></div>
+        </div>
+      </div>
+
+      <div id="panel-target" class="panel-keuangan" style="display:none;">
+        <div class="kartu">
+          <div class="judul-kartu"><span>Target Pencapaian Aset Likuid (10 Tingkat)</span></div>
+          <div class="kotak-metrik" style="margin-bottom:10px;">
+            <div class="label-metrik">Total Aset Likuid Saat Ini</div>
+            <div class="nilai-metrik biru" id="targetLikuidNilaiSaatIni">Rp0</div>
+            <div class="teks-redup" id="targetLikuidRingkasanTingkat" style="margin-top:4px;"></div>
+          </div>
+          <div class="daftar-item" id="daftar10TargetLikuid"></div>
+        </div>
+      </div>
+
+      <div id="panel-perjalanan" class="panel-keuangan" style="display:none;">
+        <div class="kartu">
+          <div class="judul-kartu">
+            <span>Perjalanan Kekayaan Bersih</span>
+            <button class="tombol tombol-kecil tombol-biru" onclick="ambilSnapshotKekayaan(true)">Rekam Snapshot</button>
+          </div>
+          <div class="kotak-grafik">
+            <svg id="svgGrafikKekayaan" class="grafik" viewBox="0 0 600 185"></svg>
+          </div>
+          <div class="daftar-item" id="daftarRiwayatKekayaan" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+       <!-- ==================== PROFIL ==================== -->
+    <section id="halaman-profil" class="halaman">
+      <div class="kartu">
+        <div class="judul-kartu"><span>Profil Pengguna &amp; Keamanan</span></div>
+        <div class="kelompok-input">
+          <label>Nama Pengguna</label>
+          <input type="text" id="profilNama" oninput="simpanProfilPengguna()" />
+        </div>
+        <div class="kelompok-input">
+          <label>PIN Keamanan Lokal (Opsional, 4–6 digit)</label>
+          <input type="password" id="profilPin" maxlength="6" placeholder="Kosongkan jika tanpa PIN" oninput="simpanProfilPengguna()" />
+        </div>
+        <div class="kelompok-input">
+          <label>Mata Uang Bawaan</label>
+          <input type="text" value="Rupiah Indonesia (IDR / Rp)" disabled />
+        </div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu"><span>Kategori Kustom</span></div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <input type="text" id="namaKategoriBaru" placeholder="Nama kategori baru..." />
+          <select id="jenisKategoriBaru">
+            <option value="pengeluaran">Pengeluaran</option>
+            <option value="pemasukan">Pemasukan</option>
+          </select>
+        </div>
+        <button class="tombol tombol-kecil tombol-biru" onclick="tambahKategoriKustom()">+ Tambah Kategori</button>
+        <div id="daftarKategoriKustom" class="daftar-item" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="kartu">
+        <div class="judul-kartu"><span>Cadangan &amp; Reset Data</span></div>
+        <div class="baris-tombol">
+          <button class="tombol tombol-sekunder" onclick="eksporCadanganJSON()">Ekspor JSON</button>
+          <button class="tombol tombol-merah" onclick="resetDataProfil()">Reset Data</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="navigasi-bawah">
+    <button class="tombol-nav aktif" data-nav="beranda" onclick="pindahHalaman('beranda')">
+      <span class="ikon-nav">🏠</span>
+      <span>Beranda</span>
+    </button>
+    <button class="tombol-nav" data-nav="transaksi" onclick="pindahHalaman('transaksi')">
+      <span class="ikon-nav">💸</span>
+      <span>Transaksi</span>
+    </button>
+    <button class="tombol-nav" data-nav="aset" onclick="pindahHalaman('aset')">
+      <span class="ikon-nav">📈</span>
+      <span>Aset</span>
+    </button>
+    <button class="tombol-nav" data-nav="analisis" onclick="pindahHalaman('analisis')">
+      <span class="ikon-nav">📊</span>
+      <span>Analisis</span>
+    </button>
+    <button class="tombol-nav" data-nav="keuangan" onclick="pindahHalaman('keuangan')">
+      <span class="ikon-nav">💼</span>
+      <span>Keuangan</span>
+    </button>
+  </nav>
+
+  <div class="modal-latar" id="modalLatar" onclick="tutupModalJikaLatar(event)">
+    <div class="lembar-modal" id="lembarModal"></div>
+  </div>
+
+  <script>
+    const KUNCI_PENYIMPANAN = "FINANCE_JOURNAL_V3_DATA";
+    const CACHE_HARGA_TTL_MS = 60 * 1000;
+    const cacheHargaAPI = new Map();
+
+    // Warna khas per kelas aset dan palet warna unik per aset (gaya Triv)
+    const WARNA_KELAS_ASET = {
+      kripto: "#22C55E",
+      saham: "#1677E8",
+      etf: "#F59E0B",
+      emas: "#EAB308",
+      lainnya: "#8B5CF6"
+    };
+
+    const PALET_WARNA_ASET = [
+      "#F7931A", "#22C55E", "#1677E8", "#EAB308", "#8B5CF6",
+      "#EC4899", "#06B6D4", "#F97316", "#14B8A6", "#6366F1",
+      "#EF4444", "#84CC16"
+    ];
+
+    const PETA_SIMBOL_COINGECKO = {
+      BTC: "bitcoin",
+      BITCOIN: "bitcoin",
+      ETH: "ethereum",
+      ETHEREUM: "ethereum",
+      SOL: "solana",
+      SOLANA: "solana",
+      USDT: "tether",
+      USDC: "usd-coin",
+      BNB: "binancecoin",
+      XRP: "ripple",
+      ADA: "cardano",
+      DOGE: "dogecoin",
+      TON: "the-open-network",
+      AVAX: "avalanche-2",
+      LINK: "chainlink",
+      DOT: "polkadot",
+      MATIC: "matic-network",
+      POL: "matic-network",
+      SUI: "sui",
+      PEPE: "pepe",
+      SHIB: "shiba-inu",
+      TRX: "tron"
+    };
+
+    const TARGET_ASET_LIKUID = [
+      { tingkat: 1, nama: "Target 1", nominal: 10000000 },
+      { tingkat: 2, nama: "Target 2", nominal: 100000000 },
+      { tingkat: 3, nama: "Target 3", nominal: 500000000 },
+      { tingkat: 4, nama: "Target 4", nominal: 1000000000 },
+      { tingkat: 5, nama: "Target 5", nominal: 5000000000 },
+      { tingkat: 6, nama: "Target 6", nominal: 10000000000 },
+      { tingkat: 7, nama: "Target 7", nominal: 15000000000 },
+      { tingkat: 8, nama: "Target 8", nominal: 20000000000 },
+      { tingkat: 9, nama: "Target 9", nominal: 50000000000 },
+      { tingkat: 10, nama: "Target 10", nominal: 100000000000 }
+    ];
+
+    const KATEGORI_PEMASUKAN_BAWAAN = [
+      "Sangu kerja", "Gaji", "Bonus", "Freelance",
+      "Hasil usaha", "Hadiah", "Penjualan aset", "Pemasukan lainnya"
+    ];
+
+    const KATEGORI_PENGELUARAN_BAWAAN = [
+      "Makanan dan minuman", "Transportasi", "Kebutuhan pribadi",
+      "Kebutuhan rumah", "Tagihan", "Kesehatan", "Pendidikan",
+      "Hiburan", "Investasi", "Donasi", "Pengeluaran lainnya"
+    ];
+
+    function hariIniISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function warnaUnikAset(aset, indeks) {
+      if (aset.warna) return aset.warna;
+      const simbol = (aset.simbol || "").toUpperCase();
+      if (simbol === "BTC") return "#F7931A";
+      if (simbol === "ETH") return "#627EEA";
+      if (simbol === "SOL") return "#14F195";
+      if (simbol === "USDT" || simbol === "USDC") return "#26A17B";
+      if (aset.kelas === "emas" || simbol === "XAU" || simbol === "GC=F") return "#EAB308";
+      return PALET_WARNA_ASET[indeks % PALET_WARNA_ASET.length];
+    }
+
+    function buatProfilKosong(id, nama) {
+      return {
+        id,
+        nama,
+        pin: "",
+        tema: "light",
+        kursUsdIdrTerakhir: null,
+        akun: [
+          {
+            id: "akun_tunai_" + Date.now(),
+            nama: "Uang Tunai",
+            jenis: "Uang tunai",
+            saldoAwal: 0,
+            saldoSaatIni: 0,
+            keterangan: "Kas harian"
+          }
+        ],
+        kategoriKustom: [],
+        transaksi: [],
+        aset: [],
+        pantauan: [],
+        liabilitas: [],
+        danaDarurat: {
+          saldo: 0,
+          target: 0,
+          pengeluaranWajibBulanan: 0,
+          riwayat: []
+        },
+        anggaran: [],
+        riwayatKekayaan: [],
+        riwayatTargetLikuid: {}
+      };
+    }
+
+    function muatStatusAplikasi() {
+      try {
+        const mentah = localStorage.getItem(KUNCI_PENYIMPANAN);
+        if (mentah) {
+          const parsed = JSON.parse(mentah);
+          if (parsed && parsed.profil && Object.keys(parsed.profil).length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      const p1 = buatProfilKosong("profil_1", "Saya");
+      return {
+        profilAktifId: p1.id,
+        modeGrafikArusKas: "harian",
+        subtabKeuangan: "akun",
+        profil: { [p1.id]: p1 }
+      };
+    }
+
+    let state = muatStatusAplikasi();
+    let targetTerakhirTercapaiCount = null;
+
+    function simpanStatus() {
+      localStorage.setItem(KUNCI_PENYIMPANAN, JSON.stringify(state));
+    }
+
+    function getProfil() {
+      return state.profil[state.profilAktifId] || Object.values(state.profil)[0];
+    }
+
+    function formatRupiah(angka) {
+      const n = Number(angka) || 0;
+      const negatif = n < 0 ? "-" : "";
+      const absBulat = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return `${negatif}Rp${absBulat}`;
+    }
+
+    function tampilkanToast(pesan) {
+      const el = document.getElementById("notifikasiToast");
+      el.textContent = pesan;
+      el.classList.add("tampil");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("tampil"), 2800);
+    }
+
+    function terapkanTema() {
+      const p = getProfil();
+      const tema = p.tema === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", tema);
+      document.getElementById("tombolTemaHeader").textContent = tema === "dark" ? "Terang" : "Gelap";
+    }
+
+    function toggleTema() {
+      const p = getProfil();
+      p.tema = p.tema === "dark" ? "light" : "dark";
+      simpanStatus();
+      terapkanTema();
+    }
+
+    function pindahHalaman(namaHalaman) {
+      document.querySelectorAll(".halaman").forEach(h => h.classList.remove("aktif"));
+      document.getElementById("halaman-" + namaHalaman).classList.add("aktif");
+      document.querySelectorAll(".tombol-nav").forEach(btn => {
+        btn.classList.toggle("aktif", btn.dataset.nav === namaHalaman);
+      });
+      document.getElementById("tombolProfilHeader").classList.toggle("profil-aktif", namaHalaman === "profil");
+      renderSemua();
+    }
+
+    function gantiSubtabKeuangan(sub) {
+      state.subtabKeuangan = sub;
+      simpanStatus();
+      document.querySelectorAll(".panel-keuangan").forEach(el => (el.style.display = "none"));
+      document.getElementById("panel-" + sub).style.display = "block";
+      document.querySelectorAll("[id^='subtab-']").forEach(btn => {
+        btn.className = "tombol tombol-kecil " + (btn.id === "subtab-" + sub ? "tombol-biru" : "tombol-sekunder");
+      });
+      renderSemua();
+    }
+
+    function getSemuaKategori(jenis) {
+      const p = getProfil();
+      const bawaan = jenis === "pemasukan" ? KATEGORI_PEMASUKAN_BAWAAN : KATEGORI_PENGELUARAN_BAWAAN;
+      const kustom = p.kategoriKustom.filter(k => k.jenis === jenis).map(k => k.nama);
+      return [...bawaan, ...kustom];
+    }
+
+    // ==================== INTEGRASI API HARGA PASAR REAL-TIME ====================
+    function ambilDariCache(kunci) {
+      const entri = cacheHargaAPI.get(kunci);
+      if (!entri) return null;
+      if (Date.now() - entri.waktu > CACHE_HARGA_TTL_MS) {
+        cacheHargaAPI.delete(kunci);
+        return null;
+      }
+      return entri.data;
+    }
+
+    function simpanKeCache(kunci, data) {
+      cacheHargaAPI.set(kunci, { waktu: Date.now(), data });
+    }
+
+    async function ambilKursUsdKeIdr() {
+      const cache = ambilDariCache("KURS_USD_IDR");
+      if (cache) return cache;
+
+      // 1. Coinbase Exchange Rates API (CORS terbuka, tanpa kunci API)
+      try {
+        const res = await fetch("https://api.coinbase.com/v2/exchange-rates?currency=USD");
+        if (res.ok) {
+          const json = await res.json();
+          const idr = Number(json?.data?.rates?.IDR);
+          if (idr > 0) {
+            simpanKeCache("KURS_USD_IDR", idr);
+            getProfil().kursUsdIdrTerakhir = idr;
+            return idr;
+          }
+        }
+      } catch (e) {}
+
+      // 2. CoinGecko USDT -> IDR sebagai cadangan kurs USD
+      try {
+        const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=idr");
+        if (res.ok) {
+          const json = await res.json();
+          const idr = Number(json?.tether?.idr);
+          if (idr > 0) {
+            simpanKeCache("KURS_USD_IDR", idr);
+            getProfil().kursUsdIdrTerakhir = idr;
+            return idr;
+          }
+        }
+      } catch (e) {}
+
+      return getProfil().kursUsdIdrTerakhir || null;
+    }
+
+    async function ambilHargaKriptoAPI(simbolInput, namaInput) {
+      const kunciNorm = (simbolInput || namaInput || "").trim().toUpperCase();
+      const cacheKey = "KRIPTO_" + kunciNorm;
+      const dariCache = ambilDariCache(cacheKey);
+      if (dariCache) return dariCache;
+
+      const coinGeckoId = PETA_SIMBOL_COINGECKO[kunciNorm] || (namaInput || simbolInput || "").trim().toLowerCase().replace(/\s+/g, "-");
+
+      // Sumber 1: CoinGecko API (Real-Time IDR + perubahan 24 jam)
+      try {
+        const urlCG = `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(coinGeckoId)}&vs_currencies=idr,usd&include_24hr_change=true`;
+        const res = await fetch(urlCG);
+        if (res.ok) {
+          const json = await res.json();
+          const item = json?.[coinGeckoId];
+          if (item && Number(item.idr) > 0) {
+            const hasil = {
+              hargaIdr: Number(item.idr),
+              hargaUsd: Number(item.usd) || null,
+              perubahan24j: typeof item.idr_24h_change === "number" ? item.idr_24h_change : null,
+              sumber: "CoinGecko (Real-Time)",
+              status: "real-time"
+            };
+            simpanKeCache(cacheKey, hasil);
+            return hasil;
+          }
+        }
+      } catch (e) {}
+
+      // Sumber 2: Coinbase Spot Price API
+      if (kunciNorm) {
+        try {
+          const resSpot = await fetch(`https://api.coinbase.com/v2/prices/${encodeURIComponent(kunciNorm)}-IDR/spot`);
+          if (resSpot.ok) {
+            const jsonSpot = await resSpot.json();
+            const amountIdr = Number(jsonSpot?.data?.amount);
+            if (amountIdr > 0) {
+              const hasil = {
+                hargaIdr: amountIdr,
+                hargaUsd: null,
+                perubahan24j: null,
+                sumber: "Coinbase (Real-Time)",
+                status: "real-time"
+              };
+              simpanKeCache(cacheKey, hasil);
+              return hasil;
+            }
+          }
+        } catch (e) {}
+
+        // Coba pasangan USD di Coinbase lalu konversi ke IDR
+        try {
+          const resUsd = await fetch(`https://api.coinbase.com/v2/prices/${encodeURIComponent(kunciNorm)}-USD/spot`);
+          if (resUsd.ok) {
+            const jsonUsd = await resUsd.json();
+            const amountUsd = Number(jsonUsd?.data?.amount);
+            const kurs = await ambilKursUsdKeIdr();
+            if (amountUsd > 0 && kurs > 0) {
+              const hasil = {
+                hargaIdr: amountUsd * kurs,
+                hargaUsd: amountUsd,
+                perubahan24j: null,
+                sumber: "Coinbase USD→IDR (Real-Time)",
+                status: "real-time"
+              };
+              simpanKeCache(cacheKey, hasil);
+              return hasil;
+            }
+          }
+        } catch (e) {}
+      }
+
+      return null;
+    }
+
+    function normalisasiSimbolYahoo(kelas, simbolInput) {
+      let s = (simbolInput || "").trim().toUpperCase();
+      if (kelas === "emas") {
+        if (!s || s === "XAU" || s === "GOLD" || s === "EMAS") return "GC=F";
+      }
+      return s;
+    }
+
+       async function ambilHargaYahooFinanceAPI(kelas, simbolInput) {
+      const simbolYahoo = normalisasiSimbolYahoo(kelas, simbolInput);
+      if (!simbolYahoo) return null;
+
+      const cacheKey = "YF_" + simbolYahoo;
+      const dariCache = ambilDariCache(cacheKey);
+      if (dariCache) return dariCache;
+
+      const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(simbolYahoo)}?interval=1d&range=5d`;
+      const kandidatEndpoint = [
+        targetUrl,
+        `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`
+      ];
+
+      for (const endpoint of kandidatEndpoint) {
+        try {
+          const res = await fetch(endpoint);
+          if (!res.ok) continue;
+          const json = await res.json();
+          const meta = json?.chart?.result?.[0]?.meta;
+          const hargaAsal = Number(meta?.regularMarketPrice);
+          const prevClose = Number(meta?.chartPreviousClose || meta?.previousClose);
+          const mataUang = (meta?.currency || "USD").toUpperCase();
+
+          if (hargaAsal > 0) {
+            let hargaIdr = hargaAsal;
+            let hargaUsd = mataUang === "USD" ? hargaAsal : null;
+            if (mataUang !== "IDR") {
+              const kurs = await ambilKursUsdKeIdr();
+              if (!kurs) return null;
+              hargaIdr = hargaAsal * kurs;
+            }
+            const perubahan24j = prevClose > 0 ? ((hargaAsal - prevClose) / prevClose) * 100 : null;
+            const labelInstrumen = simbolYahoo === "GC=F" ? "Yahoo Finance (Kontrak Berjangka Emas GC=F, Tertunda)" : `Yahoo Finance (${simbolYahoo}, Tertunda)`;
+            const hasil = {
+              hargaIdr,
+              hargaUsd,
+              perubahan24j,
+              sumber: labelInstrumen,
+              status: "tertunda"
+            };
+            simpanKeCache(cacheKey, hasil);
+            return hasil;
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    async function ambilHargaOtomatisUntukItem(kelas, simbol, nama) {
+      if (kelas === "kripto") {
+        return await ambilHargaKriptoAPI(simbol, nama);
+      }
+      if (kelas === "saham" || kelas === "etf" || kelas === "emas") {
+        return await ambilHargaYahooFinanceAPI(kelas, simbol);
+      }
+      return null;
+    }
+
+    async function perbaruiSatuAsetAPI(id, diam = false) {
+      const p = getProfil();
+      const a = p.aset.find(x => x.id === id);
+      if (!a) return false;
+
+      if (a.kelas === "lainnya") {
+        if (!diam) perbaruiHargaManualAset(id);
+        return false;
+      }
+
+      if (!diam) tampilkanToast(`Mengambil harga ${a.nama}...`);
+      const hasil = await ambilHargaOtomatisUntukItem(a.kelas, a.simbol, a.nama);
+      if (hasil && hasil.hargaIdr > 0) {
+        a.hargaPasar = hasil.hargaIdr;
+        a.hargaUsd = hasil.hargaUsd;
+        a.perubahan24j = hasil.perubahan24j;
+        a.sumberHarga = hasil.sumber;
+        a.statusHarga = hasil.status;
+        a.diperbaruiPada = new Date().toLocaleString("id-ID");
+        simpanStatus();
+        if (!diam) {
+          renderSemua();
+          tampilkanToast(`${a.nama} diperbarui dari ${hasil.sumber}.`);
+        }
+        return true;
+      } else {
+        a.statusHarga = "gagal";
+        simpanStatus();
+        if (!diam) {
+          renderSemua();
+          tampilkanToast(`Gagal mengambil harga API untuk ${a.nama}. Periksa simbol atau koneksi.`);
+        }
+        return false;
+      }
+    }
+
+    async function perbaruiSemuaHargaAPI() {
+      const p = getProfil();
+      const btn = document.getElementById("tombolSinkronSemuaHarga");
+      btn.disabled = true;
+      btn.textContent = "Memuat...";
+
+      await ambilKursUsdKeIdr();
+      let sukses = 0;
+      let gagal = 0;
+
+      for (const a of p.aset) {
+        if (a.kelas === "lainnya") continue;
+        const ok = await perbaruiSatuAsetAPI(a.id, true);
+        if (ok) sukses++;
+        else gagal++;
+      }
+
+      btn.disabled = false;
+      btn.textContent = "↻ Sinkron Harga API";
+      renderSemua();
+
+      if (sukses === 0 && gagal === 0) {
+        tampilkanToast("Tidak ada aset kripto/saham/ETF/emas untuk disinkronkan.");
+      } else {
+        tampilkanToast(`Sinkron selesai: ${sukses} berhasil, ${gagal} gagal/tidak tersedia.`);
+      }
+    }
+
+    async function perbaruiHargaPantauanAPI() {
+      const p = getProfil();
+      if (p.pantauan.length === 0) {
+        tampilkanToast("Daftar pantauan masih kosong.");
+        return;
+      }
+      tampilkanToast("Memperbarui daftar pantauan...");
+      let sukses = 0;
+      for (const item of p.pantauan) {
+        const kelas = item.kelas || "kripto";
+        const hasil = await ambilHargaOtomatisUntukItem(kelas, item.simbol || item.nama, item.nama);
+        if (hasil && hasil.hargaIdr > 0) {
+          item.harga = hasil.hargaIdr;
+          item.perubahan24j = hasil.perubahan24j;
+          item.sumber = hasil.sumber;
+          item.diperbaruiPada = new Date().toLocaleString("id-ID");
+          sukses++;
+        }
+      }
+      simpanStatus();
+      renderSemua();
+      tampilkanToast(`${sukses} aset pantauan berhasil diperbarui.`);
+    }
+
+    // ==================== KALKULASI INTI ====================
+    function hitungRingkasanKeuangan() {
+      const p = getProfil();
+      const bulanSekarang = hariIniISO().slice(0, 7);
+
+      const totalSaldoAkun = p.akun.reduce((s, a) => s + (Number(a.saldoSaatIni) || 0), 0);
+
+      let pemasukanBulan = 0;
+      let pengeluaranBulan = 0;
+      p.transaksi.forEach(t => {
+        if ((t.tanggal || "").startsWith(bulanSekarang)) {
+          if (t.jenis === "pemasukan") pemasukanBulan += Number(t.nominal) || 0;
+          if (t.jenis === "pengeluaran") pengeluaranBulan += Number(t.nominal) || 0;
+        }
+      });
+      const arusKasBersihBulan = pemasukanBulan - pengeluaranBulan;
+
+      const asetLikuidDariAset = p.aset
+        .filter(a => a.adalahLikuid)
+        .reduce((s, a) => s + ((Number(a.jumlah) || 0) * (Number(a.hargaPasar) || 0)), 0);
+
+      const totalAsetLikuid = totalSaldoAkun + asetLikuidDariAset;
+
+      const asetNonLikuid = p.aset
+        .filter(a => !a.adalahLikuid)
+        .reduce((s, a) => s + ((Number(a.jumlah) || 0) * (Number(a.hargaPasar) || 0)), 0);
+
+      const totalAset = totalAsetLikuid + asetNonLikuid;
+      const totalLiabilitas = p.liabilitas.reduce((s, l) => s + (Number(l.sisaKewajiban) || 0), 0);
+      const kekayaanBersih = totalAset - totalLiabilitas;
+
+      const dd = p.danaDarurat;
+      const saldoDD = Number(dd.saldo) || 0;
+      const targetDD = Number(dd.target) || 0;
+      const wajibBulanan = Number(dd.pengeluaranWajibBulanan) || 0;
+      const persenDD = targetDD > 0 ? Math.min(100, (saldoDD / targetDD) * 100) : 0;
+      const kekuranganDD = Math.max(0, targetDD - saldoDD);
+      const dayaTahanBulan = wajibBulanan > 0 ? saldoDD / wajibBulanan : 0;
+
+      const targetTercapai = TARGET_ASET_LIKUID.filter(t => totalAsetLikuid >= t.nominal);
+      const targetBerikutnya = TARGET_ASET_LIKUID.find(t => totalAsetLikuid < t.nominal) || null;
+      const targetSebelumnyaNominal = targetTercapai.length > 0 ? targetTercapai[targetTercapai.length - 1].nominal : 0;
+      let persenTargetBerikutnya = 100;
+      let kekuranganTargetBerikutnya = 0;
+      if (targetBerikutnya) {
+        const rentang = targetBerikutnya.nominal - targetSebelumnyaNominal;
+        persenTargetBerikutnya = rentang > 0
+          ? Math.max(0, Math.min(100, ((totalAsetLikuid - targetSebelumnyaNominal) / rentang) * 100))
+          : 0;
+        kekuranganTargetBerikutnya = Math.max(0, targetBerikutnya.nominal - totalAsetLikuid);
+      }
+
+      TARGET_ASET_LIKUID.forEach(t => {
+        const sudahPernah = p.riwayatTargetLikuid[t.tingkat];
+        if (totalAsetLikuid >= t.nominal && !sudahPernah) {
+          p.riwayatTargetLikuid[t.tingkat] = {
+            tingkat: t.tingkat,
+            nama: t.nama,
+            nominal: t.nominal,
+            tanggalTercapai: hariIniISO(),
+            aktifSaatIni: true
+          };
+        } else if (sudahPernah) {
+          sudahPernah.aktifSaatIni = totalAsetLikuid >= t.nominal;
+        }
+      });
+
+      return {
+        totalSaldoAkun,
+        pemasukanBulan,
+        pengeluaranBulan,
+        arusKasBersihBulan,
+        totalAset,
+        totalAsetLikuid,
+        totalLiabilitas,
+        kekayaanBersih,
+        saldoDD,
+        targetDD,
+        persenDD,
+        kekuranganDD,
+        dayaTahanBulan,
+        targetTercapai,
+        targetBerikutnya,
+        persenTargetBerikutnya,
+        kekuranganTargetBerikutnya
+      };
+    }
+
+    function hitungSkorKesehatan(r) {
+      const p = getProfil();
+      const adaDataTransaksi = p.transaksi.length > 0;
+      const adaDataKeuangan = p.akun.length > 0 || p.aset.length > 0 || p.liabilitas.length > 0 || r.saldoDD > 0;
+
+      if (!adaDataTransaksi && !adaDataKeuangan) {
+        return {
+          lengkap: false,
+          skorTotal: 0,
+          kategori: "Penilaian Belum Lengkap",
+          keterangan: "Catat transaksi atau saldo keuangan Anda agar skor kesehatan keuangan dapat dihitung.",
+          rekomendasi: "Mulai dengan menambah pemasukan atau pengeluaran di tab Transaksi.",
+          komponen: []
+        };
+      }
+
+      let skorArusKas = 0;
+      let alasanArusKas = "Belum ada pemasukan atau pengeluaran bulan ini.";
+      if (r.pemasukanBulan > 0) {
+        const rasioArusKas = r.arusKasBersihBulan / r.pemasukanBulan;
+        skorArusKas = Math.max(0, Math.min(25, Math.round((rasioArusKas + 0.2) * 25)));
+        alasanArusKas = `Arus kas bersih bulan ini ${formatRupiah(r.arusKasBersihBulan)} dari pemasukan ${formatRupiah(r.pemasukanBulan)}.`;
+      } else if (r.pengeluaranBulan > 0) {
+        skorArusKas = 0;
+        alasanArusKas = `Pengeluaran ${formatRupiah(r.pengeluaranBulan)} tercatat tanpa pemasukan bulan ini.`;
+      }
+
+      let skorDD = 0;
+      let alasanDD = "Pengeluaran wajib bulanan atau dana darurat belum diatur.";
+      if ((p.danaDarurat.pengeluaranWajibBulanan || 0) > 0) {
+        skorDD = Math.max(0, Math.min(25, Math.round((Math.min(6, r.dayaTahanBulan) / 6) * 25)));
+        alasanDD = `Dana darurat bertahan ${r.dayaTahanBulan.toFixed(1)} bulan (acuan 6 bulan).`;
+      } else if (r.targetDD > 0) {
+        skorDD = Math.max(0, Math.min(25, Math.round((r.persenDD / 100) * 25)));
+        alasanDD = `Pencapaian dana darurat ${r.persenDD.toFixed(0)}% dari target ${formatRupiah(r.targetDD)}.`;
+      }
+
+      let skorTabungan = 0;
+      let alasanTabungan = "Pemasukan bulan ini belum tercatat.";
+      if (r.pemasukanBulan > 0) {
+        const rasioTabungan = Math.max(0, r.arusKasBersihBulan / r.pemasukanBulan);
+        skorTabungan = Math.max(0, Math.min(20, Math.round((Math.min(0.3, rasioTabungan) / 0.3) * 20)));
+        alasanTabungan = `Rasio tabungan/sisa bulanan ${(rasioTabungan * 100).toFixed(1)}%.`;
+      }
+
+      let skorUtang = 20;
+      let alasanUtang = "Tidak ada liabilitas tercatat.";
+      if (r.totalAset > 0 || r.totalLiabilitas > 0) {
+        const rasioUtang = r.totalAset > 0 ? r.totalLiabilitas / r.totalAset : 1;
+        skorUtang = Math.max(0, Math.min(20, Math.round((1 - Math.min(1, rasioUtang)) * 20)));
+        alasanUtang = `Rasio liabilitas terhadap aset ${(rasioUtang * 100).toFixed(1)}%.`;
+      }
+
+      const hariUnik = new Set(p.transaksi.map(t => t.tanggal)).size;
+      const skorKonsistensi = Math.max(0, Math.min(10, Math.round((Math.min(15, hariUnik) / 15) * 10)));
+      const alasanKonsistensi = `${hariUnik} hari aktif pencatatan transaksi.`;
+
+      const skorTotal = skorArusKas + skorDD + skorTabungan + skorUtang + skorKonsistensi;
+
+      let kategori = "Tidak Sehat";
+      if (skorTotal >= 85) kategori = "Sangat Sehat";
+      else if (skorTotal >= 70) kategori = "Sehat";
+      else if (skorTotal >= 55) kategori = "Cukup Sehat";
+      else if (skorTotal >= 40) kategori = "Kurang Sehat";
+
+      const komponen = [
+        { nama: "Kesehatan arus kas (25%)", nilai: skorArusKas, maks: 25, alasan: alasanArusKas },
+        { nama: "Kesehatan dana darurat (25%)", nilai: skorDD, maks: 25, alasan: alasanDD },
+        { nama: "Rasio tabungan (20%)", nilai: skorTabungan, maks: 20, alasan: alasanTabungan },
+        { nama: "Kesehatan utang (20%)", nilai: skorUtang, maks: 20, alasan: alasanUtang },
+        { nama: "Konsistensi pencatatan (10%)", nilai: skorKonsistensi, maks: 10, alasan: alasanKonsistensi }
+      ];
+
+      const terlemah = [...komponen].sort((a, b) => (a.nilai / a.maks) - (b.nilai / b.maks))[0];
+
+      return {
+        lengkap: true,
+        skorTotal,
+        kategori,
+        keterangan: `Skor ${skorTotal}/100 (${kategori}) berdasarkan arus kas, dana darurat, rasio tabungan, beban utang, dan konsistensi pencatatan.`,
+        rekomendasi: `Perbaiki ${terlemah.nama}: ${terlemah.alasan}`,
+        komponen
+      };
+    }
+
+    // ==================== TRANSAKSI & AKUN ====================
+    function bukaModalTransaksi(jenisAwal = "pengeluaran", editId = null) {
+      const p = getProfil();
+      const ada = editId ? p.transaksi.find(t => t.id === editId) : null;
+      const jenis = ada ? ada.jenis : jenisAwal;
+      const daftarKategori = getSemuaKategori(jenis);
+
+      const opsiAkun = p.akun
+        .map(a => `<option value="${a.id}" ${ada && ada.akunId === a.id ? "selected" : ""}>${a.nama} (${formatRupiah(a.saldoSaatIni)})</option>`)
+        .join("");
+
+      const opsiKategori = daftarKategori
+        .map(k => `<option value="${k}" ${ada && ada.kategori === k ? "selected" : ""}>${k}</option>`)
+        .join("");
+
+      bukaModal(`
+        <h3 style="margin-top:0;">${ada ? "Ubah Transaksi" : (jenis === "pemasukan" ? "Tambah Pemasukan" : "Tambah Pengeluaran")}</h3>
+        <form onsubmit="simpanTransaksi(event, '${editId || ""}')">
+          <div class="kelompok-input">
+            <label>Jenis Transaksi</label>
+            <select id="formJenisTransaksi" onchange="gantiOpsiKategoriModal(this.value)">
+              <option value="pemasukan" ${jenis === "pemasukan" ? "selected" : ""}>Pemasukan</option>
+              <option value="pengeluaran" ${jenis === "pengeluaran" ? "selected" : ""}>Pengeluaran</option>
+            </select>
+          </div>
+          <div class="kelompok-input">
+            <label>Nominal (Rp)</label>
+            <input type="number" id="formNominalTransaksi" required min="1" step="any" value="${ada ? ada.nominal : ""}" placeholder="Contoh: 50000" />
+          </div>
+          <div class="kelompok-input">
+            <label>Tanggal</label>
+            <input type="date" id="formTanggalTransaksi" required value="${ada ? ada.tanggal : hariIniISO()}" />
+          </div>
+          <div class="kelompok-input">
+            <label>Kategori</label>
+            <select id="formKategoriTransaksi">${opsiKategori}</select>
+          </div>
+          <div class="kelompok-input">
+            <label>Akun Sumber</label>
+            <select id="formAkunTransaksi">${opsiAkun}</select>
+          </div>
+          <div class="kelompok-input">
+            <label>Catatan</label>
+            <input type="text" id="formCatatanTransaksi" value="${ada ? (ada.catatan || "") : ""}" placeholder="Catatan singkat transaksi" />
+          </div>
+          <div class="kelompok-input">
+            <label>Keterangan Tambahan</label>
+            <input type="text" id="formKeteranganTransaksi" value="${ada ? (ada.keteranganTambahan || "") : ""}" placeholder="Opsional" />
+          </div>
+          <div class="kelompok-input">
+            <label>Lampiran Opsional</label>
+            <input type="text" id="formLampiranTransaksi" value="${ada ? (ada.lampiran || "") : ""}" placeholder="Opsional" />
+          </div>
+          <div class="baris-tombol">
+            <button type="submit" class="tombol ${jenis === "pemasukan" ? "tombol-hijau" : "tombol-merah"}">Simpan</button>
+            <button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>
+          </div>
+        </form>
+      `);
+    }
+
+        function gantiOpsiKategoriModal(jenis) {
+      const sel = document.getElementById("formKategoriTransaksi");
+      if (!sel) return;
+      sel.innerHTML = getSemuaKategori(jenis).map(k => `<option value="${k}">${k}</option>`).join("");
+    }
+
+    function terapkanEfekSaldoTransaksi(t, arah) {
+      const p = getProfil();
+      const nominal = Number(t.nominal) || 0;
+      if (t.jenis === "pemasukan") {
+        const ak = p.akun.find(a => a.id === t.akunId);
+        if (ak) ak.saldoSaatIni = (Number(ak.saldoSaatIni) || 0) + arah * nominal;
+      } else if (t.jenis === "pengeluaran") {
+        const ak = p.akun.find(a => a.id === t.akunId);
+        if (ak) ak.saldoSaatIni = (Number(ak.saldoSaatIni) || 0) - arah * nominal;
+      } else if (t.jenis === "transfer") {
+        const asal = p.akun.find(a => a.id === t.akunAsalId);
+        const tujuan = p.akun.find(a => a.id === t.akunTujuanId);
+        if (asal) asal.saldoSaatIni = (Number(asal.saldoSaatIni) || 0) - arah * nominal;
+        if (tujuan) tujuan.saldoSaatIni = (Number(tujuan.saldoSaatIni) || 0) + arah * nominal;
+      }
+    }
+
+    function simpanTransaksi(e, editId) {
+      e.preventDefault();
+      const p = getProfil();
+      if (editId) {
+        const lama = p.transaksi.find(t => t.id === editId);
+        if (lama) terapkanEfekSaldoTransaksi(lama, -1);
+      }
+
+      const dataBaru = {
+        id: editId || ("trx_" + Date.now()),
+        jenis: document.getElementById("formJenisTransaksi").value,
+        nominal: Number(document.getElementById("formNominalTransaksi").value) || 0,
+        tanggal: document.getElementById("formTanggalTransaksi").value,
+        kategori: document.getElementById("formKategoriTransaksi").value,
+        akunId: document.getElementById("formAkunTransaksi").value,
+        catatan: document.getElementById("formCatatanTransaksi").value.trim(),
+        keteranganTambahan: document.getElementById("formKeteranganTransaksi").value.trim(),
+        lampiran: document.getElementById("formLampiranTransaksi").value.trim()
+      };
+
+      terapkanEfekSaldoTransaksi(dataBaru, +1);
+
+      if (editId) {
+        const idx = p.transaksi.findIndex(t => t.id === editId);
+        if (idx !== -1) p.transaksi[idx] = dataBaru;
+      } else {
+        p.transaksi.unshift(dataBaru);
+      }
+
+      simpanStatus();
+      tutupModal();
+      cekPeringatanAnggaran(dataBaru);
+      renderSemua();
+      tampilkanToast("Transaksi tersimpan & saldo diperbarui.");
+    }
+
+    function hapusTransaksi(id) {
+      const p = getProfil();
+      const idx = p.transaksi.findIndex(t => t.id === id);
+      if (idx === -1) return;
+      terapkanEfekSaldoTransaksi(p.transaksi[idx], -1);
+      p.transaksi.splice(idx, 1);
+      simpanStatus();
+      renderSemua();
+      tampilkanToast("Transaksi dihapus.");
+    }
+
+    function lihatDetailTransaksi(id) {
+      const p = getProfil();
+      const t = p.transaksi.find(x => x.id === id);
+      if (!t) return;
+      const ak = p.akun.find(a => a.id === t.akunId);
+      bukaModal(`
+        <h3 style="margin-top:0;">Detail Transaksi</h3>
+        <div class="item-baris">
+          <div><strong>Jenis:</strong> ${t.jenis.toUpperCase()}</div>
+          <div><strong>Nominal:</strong> ${formatRupiah(t.nominal)}</div>
+          <div><strong>Tanggal:</strong> ${t.tanggal}</div>
+          <div><strong>Kategori:</strong> ${t.kategori || "-"}</div>
+          <div><strong>Akun:</strong> ${ak ? ak.nama : "-"}</div>
+          <div><strong>Catatan:</strong> ${t.catatan || "-"}</div>
+          <div><strong>Keterangan Tambahan:</strong> ${t.keteranganTambahan || "-"}</div>
+          <div><strong>Lampiran:</strong> ${t.lampiran || "-"}</div>
+        </div>
+        <div class="baris-tombol" style="margin-top:12px;">
+          <button class="tombol tombol-sekunder" onclick="tutupModal()">Tutup</button>
+        </div>
+      `);
+    }
+
+    function cekPeringatanAnggaran(trx) {
+      if (trx.jenis !== "pengeluaran") return;
+      const p = getProfil();
+      const bulan = (trx.tanggal || hariIniISO()).slice(0, 7);
+      const ang = p.anggaran.find(a => a.kategori === trx.kategori && a.bulan === bulan);
+      if (!ang || !ang.batas) return;
+
+      const terpakai = p.transaksi
+        .filter(t => t.jenis === "pengeluaran" && t.kategori === trx.kategori && (t.tanggal || "").startsWith(bulan))
+        .reduce((s, t) => s + (Number(t.nominal) || 0), 0);
+
+      const persen = (terpakai / ang.batas) * 100;
+      if (persen > 100) {
+        tampilkanToast(`Peringatan: Anggaran ${trx.kategori} melebihi 100% (${persen.toFixed(0)}%)!`);
+      } else if (persen >= 90) {
+        tampilkanToast(`Peringatan: Anggaran ${trx.kategori} mencapai ${persen.toFixed(0)}% (≥ 90%)!`);
+      } else if (persen >= 75) {
+        tampilkanToast(`Peringatan: Anggaran ${trx.kategori} mencapai ${persen.toFixed(0)}% (≥ 75%)!`);
+      }
+    }
+
+    function bukaModalAkun() {
+      bukaModal(`
+        <h3 style="margin-top:0;">Tambah Akun</h3>
+        <form onsubmit="simpanAkunBaru(event)">
+          <div class="kelompok-input">
+            <label>Nama Akun</label>
+            <input type="text" id="namaAkunBaru" required placeholder="Contoh: Mandiri, BCA, GoPay" />
+          </div>
+          <div class="kelompok-input">
+            <label>Jenis Akun</label>
+            <select id="jenisAkunBaru">
+              <option value="Uang tunai">Uang tunai</option>
+              <option value="Rekening bank">Rekening bank</option>
+              <option value="Dompet digital">Dompet digital</option>
+              <option value="Akun lainnya">Akun lainnya</option>
+            </select>
+          </div>
+          <div class="kelompok-input">
+            <label>Saldo Awal (Rp)</label>
+            <input type="number" id="saldoAwalAkunBaru" required step="any" value="0" />
+          </div>
+          <div class="kelompok-input">
+            <label>Keterangan</label>
+            <input type="text" id="ketAkunBaru" placeholder="Opsional" />
+          </div>
+          <div class="baris-tombol">
+            <button type="submit" class="tombol tombol-biru">Simpan Akun</button>
+            <button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function simpanAkunBaru(e) {
+      e.preventDefault();
+      const p = getProfil();
+      const saldoAwal = Number(document.getElementById("saldoAwalAkunBaru").value) || 0;
+      p.akun.push({
+        id: "akun_" + Date.now(),
+        nama: document.getElementById("namaAkunBaru").value.trim(),
+        jenis: document.getElementById("jenisAkunBaru").value,
+        saldoAwal,
+        saldoSaatIni: saldoAwal,
+        keterangan: document.getElementById("ketAkunBaru").value.trim()
+      });
+      simpanStatus();
+      tutupModal();
+      renderSemua();
+      tampilkanToast("Akun baru ditambahkan.");
+    }
+
+    function bukaModalTransfer() {
+      const p = getProfil();
+      if (p.akun.length < 2) {
+        tampilkanToast("Buat minimal 2 akun terlebih dahulu untuk transfer.");
+        return;
+      }
+      const opsi = p.akun.map(a => `<option value="${a.id}">${a.nama} (${formatRupiah(a.saldoSaatIni)})</option>`).join("");
+      bukaModal(`
+        <h3 style="margin-top:0;">Transfer Antar-Akun</h3>
+        <p class="teks-redup">Transfer tidak dihitung sebagai pemasukan maupun pengeluaran.</p>
+        <form onsubmit="simpanTransfer(event)">
+          <div class="kelompok-input">
+            <label>Dari Akun</label>
+            <select id="akunAsalTransfer">${opsi}</select>
+          </div>
+          <div class="kelompok-input">
+            <label>Ke Akun</label>
+            <select id="akunTujuanTransfer">${opsi}</select>
+          </div>
+          <div class="kelompok-input">
+            <label>Nominal Transfer (Rp)</label>
+            <input type="number" id="nominalTransfer" required min="1" step="any" />
+          </div>
+          <div class="kelompok-input">
+            <label>Tanggal</label>
+            <input type="date" id="tanggalTransfer" required value="${hariIniISO()}" />
+          </div>
+          <div class="kelompok-input">
+            <label>Catatan</label>
+            <input type="text" id="catatanTransfer" placeholder="Pemindahan saldo" />
+          </div>
+          <div class="baris-tombol">
+            <button type="submit" class="tombol tombol-biru">Proses Transfer</button>
+            <button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function simpanTransfer(e) {
+      e.preventDefault();
+      const asalId = document.getElementById("akunAsalTransfer").value;
+      const tujuanId = document.getElementById("akunTujuanTransfer").value;
+      if (asalId === tujuanId) {
+        tampilkanToast("Akun asal dan tujuan harus berbeda.");
+        return;
+      }
+      const p = getProfil();
+      const trxTransfer = {
+        id: "trx_" + Date.now(),
+        jenis: "transfer",
+        nominal: Number(document.getElementById("nominalTransfer").value) || 0,
+        tanggal: document.getElementById("tanggalTransfer").value,
+        kategori: "Transfer Antar-Akun",
+        akunAsalId: asalId,
+        akunTujuanId: tujuanId,
+        akunId: asalId,
+        catatan: document.getElementById("catatanTransfer").value.trim() || "Transfer antar-akun"
+      };
+      terapkanEfekSaldoTransaksi(trxTransfer, +1);
+      p.transaksi.unshift(trxTransfer);
+      simpanStatus();
+      tutupModal();
+      renderSemua();
+      tampilkanToast("Transfer antar-akun berhasil dicatat.");
+    }
+
+    // ==================== MODAL & CRUD ASET ====================
+    function bukaModalAset() {
+      const p = getProfil();
+      const warnaDefault = PALET_WARNA_ASET[p.aset.length % PALET_WARNA_ASET.length];
+      bukaModal(`
+        <h3 style="margin-top:0;">Tambah Aset &amp; Sinkron Harga API</h3>
+        <form onsubmit="simpanAsetBaru(event)">
+          <div class="grid-2">
+            <div class="kelompok-input">
+              <label>Jenis Aset</label>
+              <select id="kelasAsetBaru" onchange="sesuaikanPlaceholderSimbol(this.value)">
+                <option value="kripto">Kripto (CoinGecko / Coinbase)</option>
+                <option value="saham">Saham (Yahoo Finance)</option>
+                <option value="etf">ETF (Yahoo Finance)</option>
+                <option value="emas">Emas (Yahoo Finance)</option>
+                <option value="lainnya">Aset Lainnya (Manual)</option>
+              </select>
+            </div>
+            <div class="kelompok-input">
+              <label>Simbol / Kode Ticker</label>
+              <input type="text" id="simbolAsetBaru" required placeholder="BTC, ETH, SOL" />
+            </div>
+          </div>
+          <div class="kelompok-input">
+            <label>Nama Aset</label>
+            <input type="text" id="namaAsetBaru" required placeholder="Contoh: Bitcoin, BBCA, Emas Dunia" />
+          </div>
+          <div class="grid-2">
+            <div class="kelompok-input">
+              <label>Jumlah Kepemilikan</label>
+              <input type="number" id="jumlahAsetBaru" required step="any" min="0" value="1" />
+            </div>
+            <div class="kelompok-input">
+              <label>Harga Beli Rata-Rata (Rp)</label>
+              <input type="number" id="hargaBeliAsetBaru" required step="any" min="0" />
+            </div>
+          </div>
+          <div class="kelompok-input">
+            <label>Harga Pasar Terkini (Rp) — Kosongkan untuk ambil otomatis dari API</label>
+            <div style="display:flex; gap:6px;">
+              <input type="number" id="hargaPasarAsetBaru" step="any" min="0" placeholder="Otomatis dari API..." />
+              <button type="button" class="tombol tombol-kecil tombol-biru" id="btnCekHargaModal" onclick="isiHargaDariAPIModal()">Cek API</button>
+            </div>
+            <div class="teks-redup" id="infoSumberModalAset" style="margin-top:4px;"></div>
+          </div>
+          <div class="grid-2">
+            <div class="kelompok-input">
+              <label>Biaya Transaksi (Rp)</label>
+              <input type="number" id="biayaAsetBaru" step="any" min="0" value="0" />
+            </div>
+            <div class="kelompok-input">
+              <label>Warna Alokasi</label>
+              <input type="color" id="warnaAsetBaru" value="${warnaDefault}" style="padding:2px 4px;" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="kelompok-input">
+              <label>Tanggal Pembelian</label>
+              <input type="date" id="tanggalAsetBaru" required value="${hariIniISO()}" />
+            </div>
+            <div class="kelompok-input">
+              <label>Termasuk Aset Likuid?</label>
+              <select id="likuidAsetBaru">
+                <option value="ya">Ya (Aset Likuid)</option>
+                <option value="tidak">Tidak (Non-Likuid)</option>
+              </select>
+            </div>
+          </div>
+          <div class="baris-tombol">
+            <button type="submit" class="tombol tombol-biru" id="btnSimpanAsetBaru">Simpan Aset</button>
+            <button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function sesuaikanPlaceholderSimbol(kelas) {
+      const inp = document.getElementById("simbolAsetBaru");
+      if (!inp) return;
+      if (kelas === "kripto") inp.placeholder = "BTC, ETH, SOL, USDT";
+      else if (kelas === "saham") inp.placeholder = "BBCA.JK, BBRI.JK, AAPL, NVDA";
+      else if (kelas === "etf") inp.placeholder = "SPY, QQQ, VOO";
+      else if (kelas === "emas") {
+        inp.placeholder = "GC=F (Emas Berjangka USD/oz)";
+        if (!inp.value) inp.value = "GC=F";
+      } else inp.placeholder = "Kode aset";
+    }
+
+    async function isiHargaDariAPIModal() {
+      const kelas = document.getElementById("kelasAsetBaru").value;
+      const simbol = document.getElementById("simbolAsetBaru").value.trim();
+      const nama = document.getElementById("namaAsetBaru").value.trim();
+      const info = document.getElementById("infoSumberModalAset");
+      const btn = document.getElementById("btnCekHargaModal");
+
+      if (!simbol && !nama) {
+        tampilkanToast("Isi simbol atau nama aset terlebih dahulu.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "...";
+      info.textContent = "Menghubungi penyedia data pasar...";
+
+      const hasil = await ambilHargaOtomatisUntukItem(kelas, simbol, nama);
+      btn.disabled = false;
+      btn.textContent = "Cek API";
+
+      if (hasil && hasil.hargaIdr > 0) {
+        document.getElementById("hargaPasarAsetBaru").value = Math.round(hasil.hargaIdr);
+        document.getElementById("hargaPasarAsetBaru").dataset.sumber = hasil.sumber;
+        document.getElementById("hargaPasarAsetBaru").dataset.status = hasil.status;
+        document.getElementById("hargaPasarAsetBaru").dataset.perubahan = hasil.perubahan24j ?? "";
+        info.textContent = `Berhasil: ${formatRupiah(hasil.hargaIdr)} • Sumber: ${hasil.sumber}`;
+      } else {
+        info.textContent = "Data API tidak tersedia untuk simbol ini. Masukkan harga manual atau periksa kode ticker (contoh saham BEI: BBCA.JK).";
+      }
+    }
+
+    async function simpanAsetBaru(e) {
+      e.preventDefault();
+      const p = getProfil();
+      const btn = document.getElementById("btnSimpanAsetBaru");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      const kelas = document.getElementById("kelasAsetBaru").value;
+      const simbol = document.getElementById("simbolAsetBaru").value.trim().toUpperCase();
+      const nama = document.getElementById("namaAsetBaru").value.trim();
+      const jumlah = Number(document.getElementById("jumlahAsetBaru").value) || 0;
+      const hargaBeli = Number(document.getElementById("hargaBeliAsetBaru").value) || 0;
+      const biaya = Number(document.getElementById("biayaAsetBaru").value) || 0;
+      const warna = document.getElementById("warnaAsetBaru").value;
+
+      const inputHarga = document.getElementById("hargaPasarAsetBaru");
+      let hargaPasar = Number(inputHarga.value) || 0;
+      let sumberHarga = inputHarga.dataset.sumber || "Pencatatan Manual";
+      let statusHarga = inputHarga.dataset.status || "manual";
+      let perubahan24j = inputHarga.dataset.perubahan !== "" ? Number(inputHarga.dataset.perubahan) : null;
+
+      if (hargaPasar <= 0 && kelas !== "lainnya") {
+        const hasil = await ambilHargaOtomatisUntukItem(kelas, simbol, nama);
+        if (hasil && hasil.hargaIdr > 0) {
+          hargaPasar = hasil.hargaIdr;
+          sumberHarga = hasil.sumber;
+          statusHarga = hasil.status;
+          perubahan24j = hasil.perubahan24j;
+        } else {
+          sumberHarga = "Data API Tidak Tersedia (Belum Diperbarui)";
+          statusHarga = "gagal";
+        }
+      }
+
+      p.aset.push({
+        id: "aset_" + Date.now(),
+        nama,
+        simbol,
+        kelas,
+        warna,
+        jumlah,
+        hargaBeliRata: hargaBeli,
+        totalModal: jumlah * hargaBeli + biaya,
+        hargaPasar,
+        sumberHarga,
+        statusHarga,
+        perubahan24j,
+        tanggalPembelian: document.getElementById("tanggalAsetBaru").value,
+        adalahLikuid: document.getElementById("likuidAsetBaru").value === "ya",
+        diperbaruiPada: new Date().toLocaleString("id-ID")
+      });
+
+      simpanStatus();
+      tutupModal();
+      renderSemua();
+      tampilkanToast("Aset ditambahkan ke portofolio.");
+    }
+
+    function perbaruiHargaManualAset(id) {
+      const p = getProfil();
+      const a = p.aset.find(x => x.id === id);
+      if (!a) return;
+      const input = prompt(`Masukkan harga pasar manual (Rp) untuk ${a.nama}:`, Math.round(a.hargaPasar || 0));
+      if (input === null) return;
+      const nilaiBaru = Number(input);
+      if (isNaN(nilaiBaru) || nilaiBaru < 0) {
+        tampilkanToast("Nominal harga tidak valid.");
+        return;
+      }
+      a.hargaPasar = nilaiBaru;
+      a.sumberHarga = "Pencatatan Manual";
+      a.statusHarga = "manual";
+      a.diperbaruiPada = new Date().toLocaleString("id-ID");
+      simpanStatus();
+      renderSemua();
+      tampilkanToast(`Harga ${a.nama} diperbarui secara manual.`);
+    }
+
+    function hapusAset(id) {
+      const p = getProfil();
+      p.aset = p.aset.filter(x => x.id !== id);
+      simpanStatus();
+      renderSemua();
+      tampilkanToast("Aset dihapus.");
+    }
+
+    function bukaModalPantauan() {
+      bukaModal(`
+        <h3 style="margin-top:0;">Tambah ke Daftar Pantauan</h3>
+        <form onsubmit="simpanPantauan(event)">
+          <div class="grid-2">
+            <div class="kelompok-input">
+              <label>Jenis Aset</label>
+              <select id="kelasPantauan">
+                <option value="kripto">Kripto</option>
+                <option value="saham">Saham</option>
+                <option value="etf">ETF</option>
+                <option value="emas">Emas</option>
+              </select>
+            </div>
+            <div class="kelompok-input">
+              <label>Simbol Ticker</label>
+              <input type="text" id="simbolPantauan" required placeholder="BTC, BBCA.JK, GC=F" />
+            </div>
+          </div>
+          <div class="kelompok-input">
+            <label>Nama Aset</label>
+            <input type="text" id="namaPantauan" required placeholder="Contoh: Bitcoin, Bank BCA" />
+          </div>
+          <div class="baris-tombol">
+            <button type="submit" class="tombol tombol-biru" id="btnSimpanPantauan">Simpan &amp; Ambil Harga</button>
+            <button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>
+          </div>
+        </form>
+      `);
+    }
+
+        async function simpanPantauan(e) {
+      e.preventDefault();
+      const p = getProfil();
+      const btn = document.getElementById("btnSimpanPantauan");
+      btn.disabled = true;
+      btn.textContent = "Mengambil harga...";
+
+      const kelas = document.getElementById("kelasPantauan").value;
+      const simbol = document.getElementById("simbolPantauan").value.trim().toUpperCase();
+      const nama = document.getElementById("namaPantauan").value.trim();
+      const hasil = await ambilHargaOtomatisUntukItem(kelas, simbol, nama);
+
+      p.pantauan.push({
+        id: "pant_" + Date.now(),
+        kelas,
+        simbol,
+        nama,
+        harga: hasil ? hasil.hargaIdr : 0,
+        perubahan24j: hasil ? hasil.perubahan24j : null,
+        sumber: hasil ? hasil.sumber : "Data Tidak Tersedia",
+        diperbaruiPada: new Date().toLocaleString("id-ID")
+      });
+
+      simpanStatus();
+      tutupModal();
+      renderSemua();
+      tampilkanToast("Ditambahkan ke daftar pantauan.");
+    }
+
+    function hapusPantauan(id) {
+      const p = getProfil();
+      p.pantauan = p.pantauan.filter(x => x.id !== id);
+      simpanStatus();
+      renderSemua();
+    }
+
+    // ==================== LIABILITAS, DANA DARURAT, ANGGARAN ====================
+    function bukaModalLiabilitas() {
+      bukaModal(`
+        <h3 style="margin-top:0;">Tambah Liabilitas / Kewajiban</h3>
+        <form onsubmit="simpanLiabilitasBaru(event)">
+          <div class="kelompok-input">
+            <label>Nama Kewajiban</label>
+            <input type="text" id="namaLiab" required placeholder="Contoh: Cicilan, Pinjaman" />
+          </div>
+          <div class="grid-2">
+            <div class="kelompok-input">
+              <label>Kategori</label>
+              <select id="kategoriLiab">
+                <option value="Utang pribadi">Utang pribadi</option>
+                <option value="Pinjaman">Pinjaman</option>
+                <option value="Cicilan">Cicilan</option>
+                <option value="Utang kartu kredit">Utang kartu kredit</option>
+                <option value="Tagihan belum dibayar">Tagihan belum dibayar</option>
+                <option value="Kewajiban lainnya">Kewajiban lainnya</option>
+              </select>
+            </div>
+            <div class="kelompok-input">
+              <label>Sisa Kewajiban (Rp)</label>
+              <input type="number" id="sisaLiab" required min="1" step="any" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="kelompok-input">
+              <label>Cicilan Bulanan (Rp)</label>
+              <input type="number" id="cicilanLiab" min="0" step="any" value="0" />
+            </div>
+            <div class="kelompok-input">
+              <label>Tanggal Jatuh Tempo</label>
+              <input type="date" id="tempoLiab" value="${hariIniISO()}" />
+            </div>
+          </div>
+          <div class="baris-tombol">
+            <button type="submit" class="tombol tombol-oranye">Simpan Kewajiban</button>
+            <button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function simpanLiabilitasBaru(e) {
+      e.preventDefault();
+      const p = getProfil();
+      const sisa = Number(document.getElementById("sisaLiab").value) || 0;
+      p.liabilitas.push({
+        id: "liab_" + Date.now(),
+        nama: document.getElementById("namaLiab").value.trim(),
+        kategori: document.getElementById("kategoriLiab").value,
+        jumlahAwal: sisa,
+        sisaKewajiban: sisa,
+        cicilanBulanan: Number(document.getElementById("cicilanLiab").value) || 0,
+        tanggalJatuhTempo: document.getElementById("tempoLiab").value,
+        riwayatPembayaran: []
+      });
+      simpanStatus();
+      tutupModal();
+      renderSemua();
+      tampilkanToast("Liabilitas ditambahkan.");
+    }
+
+    function bukaModalBayarLiabilitas(id) {
+      const p = getProfil();
+      const l = p.liabilitas.find(x => x.id === id);
+      if (!l) return;
+      const opsiAkun = p.akun.map(a => `<option value="${a.id}">${a.nama} (${formatRupiah(a.saldoSaatIni)})</option>`).join("");
+      bukaModal(`
+        <h3 style="margin-top:0;">Catat Pembayaran: ${l.nama}</h3>
+        <p class="teks-redup">Sisa kewajiban saat ini: ${formatRupiah(l.sisaKewajiban)}</p>
+        <form onsubmit="prosesBayarLiabilitas(event, '${id}')">
+          <div class="kelompok-input">
+            <label>Bayar Pokok Utang (Rp) — Mengurangi saldo akun &amp; liabilitas</label>
+            <input type="number" id="bayarPokokLiab" min="0" max="${l.sisaKewajiban}" step="any" value="${Math.min(l.sisaKewajiban, l.cicilanBulanan || 0)}" />
+          </div>
+          <div class="kelompok-input">
+            <label>Biaya Bunga (Rp) — Dicatat sebagai pengeluaran</label>
+            <input type="number" id="bayarBungaLiab" min="0" step="any" value="0" />
+          </div>
+          <div class="kelompok-input">
+            <label>Akun Pembayaran</label>
+            <select id="akunBayarLiab">${opsiAkun}</select>
+          </div>
+          <div class="baris-tombol">
+            <button type="submit" class="tombol tombol-biru">Konfirmasi Pembayaran</button>
+            <button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function prosesBayarLiabilitas(e, id) {
+      e.preventDefault();
+      const p = getProfil();
+      const l = p.liabilitas.find(x => x.id === id);
+      if (!l) return;
+      const pokok = Number(document.getElementById("bayarPokokLiab").value) || 0;
+      const bunga = Number(document.getElementById("bayarBungaLiab").value) || 0;
+      const akunId = document.getElementById("akunBayarLiab").value;
+      const ak = p.akun.find(a => a.id === akunId);
+
+      if (pokok > 0) {
+        l.sisaKewajiban = Math.max(0, l.sisaKewajiban - pokok);
+        if (ak) ak.saldoSaatIni = (Number(ak.saldoSaatIni) || 0) - pokok;
+      }
+      if (bunga > 0) {
+        p.transaksi.unshift({
+          id: "trx_" + Date.now(),
+          jenis: "pengeluaran",
+          nominal: bunga,
+          tanggal: hariIniISO(),
+          kategori: "Tagihan",
+          akunId,
+          catatan: `Bunga kewajiban: ${l.nama}`
+        });
+        if (ak) ak.saldoSaatIni = (Number(ak.saldoSaatIni) || 0) - bunga;
+      }
+      l.riwayatPembayaran.unshift({ tanggal: hariIniISO(), pokok, bunga });
+      simpanStatus();
+      tutupModal();
+      renderSemua();
+      tampilkanToast("Pembayaran kewajiban dicatat.");
+    }
+
+    function simpanPengaturanDanaDarurat() {
+      const p = getProfil();
+      p.danaDarurat.target = Number(document.getElementById("inputTargetDD").value) || 0;
+      p.danaDarurat.pengeluaranWajibBulanan = Number(document.getElementById("inputWajibBulananDD").value) || 0;
+      simpanStatus();
+      renderSemua();
+      tampilkanToast("Pengaturan dana darurat disimpan.");
+    }
+
+    function bukaModalMutasiDD(mode) {
+      const p = getProfil();
+      const opsiAkun = p.akun.map(a => `<option value="${a.id}">${a.nama} (${formatRupiah(a.saldoSaatIni)})</option>`).join("");
+      bukaModal(`
+        <h3 style="margin-top:0;">${mode === "tambah" ? "Tambah Dana Darurat" : "Tarik Dana Darurat"}</h3>
+        <form onsubmit="simpanMutasiDD(event, '${mode}')">
+          <div class="kelompok-input">
+            <label>Nominal (Rp)</label>
+            <input type="number" id="nominalMutasiDD" required min="1" step="any" />
+          </div>
+          <div class="kelompok-input">
+            <label>Akun Terkait (Alokasi antarpos bukan pengeluaran)</label>
+            <select id="akunMutasiDD">${opsiAkun}</select>
+          </div>
+          <div class="baris-tombol">
+            <button type="submit" class="tombol ${mode === "tambah" ? "tombol-hijau" : "tombol-oranye"}">Simpan</button>
+            <button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>
+          </div>
+        </form>
+      `);
+    }
+
+        function simpanMutasiDD(e, mode) {
+      e.preventDefault();
+      const p = getProfil();
+      const nominal = Number(document.getElementById("nominalMutasiDD").value) || 0;
+      const akunId = document.getElementById("akunMutasiDD").value;
+      const ak = p.akun.find(a => a.id === akunId);
+
+      if (mode === "tambah") {
+        p.danaDarurat.saldo = (Number(p.danaDarurat.saldo) || 0) + nominal;
+        if (ak) ak.saldoSaatIni = (Number(ak.saldoSaatIni) || 0) - nominal;
+      } else {
+        p.danaDarurat.saldo = Math.max(0, (Number(p.danaDarurat.saldo) || 0) - nominal);
+        if (ak) ak.saldoSaatIni = (Number(ak.saldoSaatIni) || 0) + nominal;
+      }
+
+      p.danaDarurat.riwayat.unshift({
+        id: "dd_" + Date.now(),
+        mode,
+        nominal,
+        tanggal: hariIniISO()
+      });
+
+      simpanStatus();
+      tutupModal();
+      renderSemua();
+      tampilkanToast("Mutasi dana darurat dicatat.");
+    }
+
+    function bukaModalAnggaran() {
+      const kat = getSemuaKategori("pengeluaran").map(k => `<option value="${k}">${k}</option>`).join("");
+      bukaModal(`
+        <h3 style="margin-top:0;">Atur Anggaran Bulanan</h3>
+        <form onsubmit="simpanAnggaran(event)">
+          <div class="kelompok-input">
+            <label>Kategori Pengeluaran</label>
+            <select id="kategoriAnggaranBaru">${kat}</select>
+          </div>
+          <div class="kelompok-input">
+            <label>Bulan</label>
+            <input type="month" id="bulanAnggaranBaru" required value="${hariIniISO().slice(0, 7)}" />
+          </div>
+          <div class="kelompok-input">
+            <label>Batas Anggaran (Rp)</label>
+            <input type="number" id="batasAnggaranBaru" required min="1" step="any" />
+          </div>
+          <div class="baris-tombol">
+            <button type="submit" class="tombol tombol-biru">Simpan Anggaran</button>
+            <button type="button" class="tombol tombol-sekunder" onclick="tutupModal()">Batal</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function simpanAnggaran(e) {
+      e.preventDefault();
+      const p = getProfil();
+      const kategori = document.getElementById("kategoriAnggaranBaru").value;
+      const bulan = document.getElementById("bulanAnggaranBaru").value;
+      const batas = Number(document.getElementById("batasAnggaranBaru").value) || 0;
+
+      const idx = p.anggaran.findIndex(a => a.kategori === kategori && a.bulan === bulan);
+      if (idx !== -1) p.anggaran[idx].batas = batas;
+      else p.anggaran.push({ id: "ang_" + Date.now(), kategori, bulan, batas });
+
+      simpanStatus();
+      tutupModal();
+      renderSemua();
+      tampilkanToast("Anggaran bulanan disimpan.");
+    }
+
+    function ambilSnapshotKekayaan(beriPesan = false) {
+      const p = getProfil();
+      const r = hitungRingkasanKeuangan();
+      const tgl = hariIniISO();
+      const snap = {
+        tanggal: tgl,
+        totalAset: r.totalAset,
+        totalAsetLikuid: r.totalAsetLikuid,
+        totalLiabilitas: r.totalLiabilitas,
+        kekayaanBersih: r.kekayaanBersih,
+        danaDarurat: r.saldoDD
+      };
+      const idx = p.riwayatKekayaan.findIndex(x => x.tanggal === tgl);
+      if (idx !== -1) p.riwayatKekayaan[idx] = snap;
+      else p.riwayatKekayaan.push(snap);
+      simpanStatus();
+      if (beriPesan) {
+        renderSemua();
+        tampilkanToast("Snapshot kekayaan bersih direkam.");
+      }
+    }
+
+    function getTransaksiTersaringBeranda() {
+      const p = getProfil();
+      const mode = document.getElementById("periodeBeranda").value;
+      const kini = new Date();
+      const today = hariIniISO();
+
+      return p.transaksi.filter(t => {
+        const tgl = t.tanggal || "";
+        if (mode === "hari_ini") return tgl === today;
+        if (mode === "minggu_ini") {
+          const d = new Date(tgl + "T00:00:00");
+          const selisihHari = (kini - d) / (1000 * 60 * 60 * 24);
+          return selisihHari >= 0 && selisihHari <= 7;
+        }
+        if (mode === "bulan_ini") return tgl.startsWith(today.slice(0, 7));
+        if (mode === "tahun_ini") return tgl.startsWith(today.slice(0, 4));
+        if (mode === "rentang") {
+          const awal = document.getElementById("tglMulaiBeranda").value;
+          const akhir = document.getElementById("tglAkhirBeranda").value;
+          if (awal && tgl < awal) return false;
+          if (akhir && tgl > akhir) return false;
+          return true;
+        }
+        return true;
+      });
+    }
+
+    function gantiModeGrafikArusKas(mode) {
+      state.modeGrafikArusKas = mode;
+      simpanStatus();
+      document.getElementById("btnGrafikHarian").className = "tombol tombol-kecil " + (mode === "harian" ? "tombol-biru" : "tombol-sekunder");
+      document.getElementById("btnGrafikBulanan").className = "tombol tombol-kecil " + (mode === "bulanan" ? "tombol-biru" : "tombol-sekunder");
+      renderGrafikArusKas();
+    }
+
+    function renderGrafikArusKas() {
+      const p = getProfil();
+      const svg = document.getElementById("svgGrafikArusKas");
+      const mode = state.modeGrafikArusKas || "harian";
+      const kelompok = {};
+
+      p.transaksi.forEach(t => {
+        if (t.jenis !== "pemasukan" && t.jenis !== "pengeluaran") return;
+        const kunci = mode === "harian" ? (t.tanggal || "").slice(5) : (t.tanggal || "").slice(0, 7);
+        if (!kunci) return;
+        if (!kelompok[kunci]) kelompok[kunci] = { masuk: 0, keluar: 0 };
+        if (t.jenis === "pemasukan") kelompok[kunci].masuk += Number(t.nominal) || 0;
+        if (t.jenis === "pengeluaran") kelompok[kunci].keluar += Number(t.nominal) || 0;
+      });
+
+      const labelKeys = Object.keys(kelompok).sort().slice(-7);
+      if (labelKeys.length === 0) {
+        svg.innerHTML = `<text x="300" y="98" text-anchor="middle" fill="#5A6A85" font-size="13">Belum ada data pemasukan/pengeluaran untuk grafik.</text>`;
+        return;
+      }
+
+      const maxVal = Math.max(1, ...labelKeys.flatMap(k => [kelompok[k].masuk, kelompok[k].keluar]));
+      const lebarBar = 22;
+      const jarakGrup = 540 / labelKeys.length;
+      let konten = `<line x1="20" y1="150" x2="580" y2="150" stroke="#CBD5E1" stroke-width="1"/>`;
+
+      labelKeys.forEach((k, i) => {
+        const xBase = 35 + i * jarakGrup;
+        const hMasuk = Math.round((kelompok[k].masuk / maxVal) * 120);
+        const hKeluar = Math.round((kelompok[k].keluar / maxVal) * 120);
+        konten += `<rect x="${xBase}" y="${150 - hMasuk}" width="${lebarBar}" height="${hMasuk}" rx="4" fill="#12995A"/>`;
+        konten += `<rect x="${xBase + lebarBar + 4}" y="${150 - hKeluar}" width="${lebarBar}" height="${hKeluar}" rx="4" fill="#D93848"/>`;
+        konten += `<text x="${xBase + lebarBar}" y="170" text-anchor="middle" fill="#5A6A85" font-size="11">${k}</text>`;
+      });
+      svg.innerHTML = konten;
+    }
+
+    function renderGrafikKekayaan() {
+      const p = getProfil();
+      const svg = document.getElementById("svgGrafikKekayaan");
+      const data = p.riwayatKekayaan.slice(-8);
+      if (data.length === 0) {
+        svg.innerHTML = `<text x="300" y="98" text-anchor="middle" fill="#5A6A85" font-size="13">Belum ada riwayat snapshot kekayaan bersih.</text>`;
+        return;
+      }
+      const nilai = data.map(d => Number(d.kekayaanBersih) || 0);
+      const minV = Math.min(0, ...nilai);
+      const maxV = Math.max(1, ...nilai);
+      const span = Math.max(1, maxV - minV);
+      const stepX = data.length > 1 ? 520 / (data.length - 1) : 0;
+
+      const titik = data.map((d, i) => {
+        const x = 40 + i * stepX;
+        const y = 145 - Math.round(((d.kekayaanBersih - minV) / span) * 110);
+        return { x, y, tgl: d.tanggal.slice(5) };
+      });
+
+      const polyline = titik.map(pt => `${pt.x},${pt.y}`).join(" ");
+      let isi = `<line x1="30" y1="145" x2="570" y2="145" stroke="#CBD5E1" stroke-width="1"/>`;
+      if (titik.length > 1) {
+        isi += `<polyline fill="none" stroke="#1677E8" stroke-width="3" points="${polyline}"/>`;
+      }
+      titik.forEach(pt => {
+        isi += `<circle cx="${pt.x}" cy="${pt.y}" r="5" fill="#1677E8"/>`;
+        isi += `<text x="${pt.x}" y="168" text-anchor="middle" fill="#5A6A85" font-size="11">${pt.tgl}</text>`;
+      });
+      svg.innerHTML = isi;
+    }
+
+        // ==================== DIAGRAM DONAT ALOKASI ASET ALA TRIV ====================
+    function renderDonatAlokasiTriv() {
+      const p = getProfil();
+      const svg = document.getElementById("svgDonatAlokasi");
+      const legenda = document.getElementById("legendaDonatAlokasi");
+      const tengah = document.getElementById("tengahDonatNilai");
+      const kursEl = document.getElementById("statusKursUsdIdr");
+
+      kursEl.textContent = p.kursUsdIdrTerakhir
+        ? `Kurs USD: ${formatRupiah(p.kursUsdIdrTerakhir)}`
+        : "Kurs USD: otomatis saat sinkron";
+
+      const itemBerbobot = p.aset
+        .map((a, idx) => ({
+          id: a.id,
+          nama: a.simbol || a.nama,
+          nilai: (Number(a.jumlah) || 0) * (Number(a.hargaPasar) || 0),
+          warna: warnaUnikAset(a, idx)
+        }))
+        .filter(x => x.nilai > 0);
+
+      const total = itemBerbobot.reduce((s, x) => s + x.nilai, 0);
+      tengah.textContent = formatRupiah(total);
+
+      const cx = 84;
+      const cy = 84;
+      const r = 64;
+      const keliling = 2 * Math.PI * r;
+
+      if (total <= 0) {
+        svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#CBD5E1" stroke-width="18" />`;
+        legenda.innerHTML = `<div class="teks-redup">Tambahkan aset untuk melihat grafik alokasi bulat berwarna.</div>`;
+        return;
+      }
+
+      let offset = 0;
+      let lingkaranHTML = "";
+      itemBerbobot.forEach(item => {
+        const porsi = item.nilai / total;
+        const panjangSegmen = porsi * keliling;
+        lingkaranHTML += `
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none"
+            stroke="${item.warna}" stroke-width="18"
+            stroke-dasharray="${panjangSegmen} ${keliling}"
+            stroke-dashoffset="${-offset}"
+            transform="rotate(-90 ${cx} ${cy})" />
+        `;
+        offset += panjangSegmen;
+      });
+      svg.innerHTML = lingkaranHTML;
+
+      legenda.innerHTML = itemBerbobot.map(item => {
+        const persen = (item.nilai / total) * 100;
+        return `
+          <div class="baris-legenda">
+            <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+              <span class="titik-warna" style="background:${item.warna};"></span>
+              <span style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.nama}</span>
+            </div>
+            <strong style="white-space:nowrap;">${persen.toFixed(1)}%</strong>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderLaporan() {
+      const p = getProfil();
+      const r = hitungRingkasanKeuangan();
+      const k = hitungSkorKesehatan(r);
+      const topik = document.getElementById("topikLaporan").value;
+      const periode = document.getElementById("jenisPeriodeLaporan").value;
+      document.getElementById("wadahRentangLaporan").style.display = periode === "khusus" ? "grid" : "none";
+
+      let ringkasanHTML = `<div><strong>Topik:</strong> ${topik.replaceAll("_", " ")} • <strong>Periode:</strong> ${periode}</div>`;
+      if (topik === "arus_kas" || topik === "pemasukan" || topik === "pengeluaran") {
+        ringkasanHTML += `<div>Masuk: <span class="hijau">${formatRupiah(r.pemasukanBulan)}</span> | Keluar: <span class="merah">${formatRupiah(r.pengeluaranBulan)}</span> | Bersih: <strong>${formatRupiah(r.arusKasBersihBulan)}</strong></div>`;
+      } else if (topik === "aset") {
+        ringkasanHTML += `<div>Total Aset: <strong>${formatRupiah(r.totalAset)}</strong> | Aset Likuid: <strong>${formatRupiah(r.totalAsetLikuid)}</strong></div>`;
+      } else if (topik === "liabilitas") {
+        ringkasanHTML += `<div>Total Sisa Liabilitas: <strong class="oranye">${formatRupiah(r.totalLiabilitas)}</strong></div>`;
+      } else if (topik === "kekayaan_bersih") {
+        ringkasanHTML += `<div>Kekayaan Bersih: <strong>${formatRupiah(r.kekayaanBersih)}</strong></div>`;
+      } else if (topik === "dana_darurat") {
+        ringkasanHTML += `<div>Saldo: <strong>${formatRupiah(r.saldoDD)}</strong> / Target ${formatRupiah(r.targetDD)} (${r.persenDD.toFixed(0)}%)</div>`;
+      } else if (topik === "kesehatan_keuangan") {
+        ringkasanHTML += `<div>Skor: <strong>${k.skorTotal}/100</strong> (${k.kategori})</div>`;
+      } else if (topik === "target_likuid") {
+        ringkasanHTML += `<div>Aset Likuid: <strong>${formatRupiah(r.totalAsetLikuid)}</strong> • Tercapai: ${r.targetTercapai.length}/10</div>`;
+      } else if (topik === "anggaran") {
+        ringkasanHTML += `<div>Jumlah pos anggaran: <strong>${p.anggaran.length}</strong></div>`;
+      }
+
+      document.getElementById("ringkasanLaporanKotak").innerHTML = ringkasanHTML;
+    }
+
+    function eksporLaporanCSV() {
+      const p = getProfil();
+      const baris = [["ID", "Tanggal", "Jenis", "Kategori", "Nominal_IDR", "Catatan"]];
+      p.transaksi.forEach(t => {
+        baris.push([t.id, t.tanggal, t.jenis, `"${(t.kategori || "").replaceAll('"', '""')}"`, t.nominal, `"${(t.catatan || "").replaceAll('"', '""')}"`]);
+      });
+      const csv = baris.map(b => b.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `finance-journal-laporan-${hariIniISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      tampilkanToast("Laporan CSV diunduh.");
+    }
+
+    function eksporLaporanCetakPDF() {
+      window.print();
+    }
+
+    function simpanProfilPengguna() {
+      const p = getProfil();
+      const namaBaru = document.getElementById("profilNama").value.trim();
+      if (namaBaru) p.nama = namaBaru;
+      p.pin = document.getElementById("profilPin").value.trim();
+      simpanStatus();
+    }
+
+    function tambahKategoriKustom() {
+      const p = getProfil();
+      const nama = document.getElementById("namaKategoriBaru").value.trim();
+      const jenis = document.getElementById("jenisKategoriBaru").value;
+      if (!nama) return;
+      p.kategoriKustom.push({ id: "kat_" + Date.now(), nama, jenis });
+      document.getElementById("namaKategoriBaru").value = "";
+      simpanStatus();
+      renderSemua();
+      tampilkanToast("Kategori kustom ditambahkan.");
+    }
+
+    function hapusKategoriKustom(id) {
+      const p = getProfil();
+      p.kategoriKustom = p.kategoriKustom.filter(k => k.id !== id);
+      simpanStatus();
+      renderSemua();
+    }
+
+    function eksporCadanganJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `finance-journal-cadangan-${hariIniISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      tampilkanToast("Cadangan JSON diunduh.");
+    }
+
+    function resetDataProfil() {
+      if (!confirm("Hapus seluruh data pada profil ini?")) return;
+      const p = getProfil();
+      const segar = buatProfilKosong(p.id, p.nama);
+      segar.tema = p.tema;
+      state.profil[p.id] = segar;
+      simpanStatus();
+      renderSemua();
+      tampilkanToast("Data direset.");
+    }
+
+    function bukaModal(kontenHTML) {
+      document.getElementById("lembarModal").innerHTML = kontenHTML;
+      document.getElementById("modalLatar").classList.add("tampil");
+    }
+
+    function tutupModal() {
+      document.getElementById("modalLatar").classList.remove("tampil");
+    }
+
+    function tutupModalJikaLatar(e) {
+      if (e.target.id === "modalLatar") tutupModal();
+    }
+
+    function renderSemua() {
+      const p = getProfil();
+      const r = hitungRingkasanKeuangan();
+      const k = hitungSkorKesehatan(r);
+
+      document.getElementById("labelBulanBeranda").textContent = hariIniISO().slice(0, 7);
+      document.getElementById("berandaTotalSaldo").textContent = formatRupiah(r.totalSaldoAkun);
+      document.getElementById("berandaPemasukanBulan").textContent = formatRupiah(r.pemasukanBulan);
+      document.getElementById("berandaPengeluaranBulan").textContent = formatRupiah(r.pengeluaranBulan);
+
+      const elArusKas = document.getElementById("berandaArusKasBulan");
+      elArusKas.textContent = formatRupiah(r.arusKasBersihBulan);
+      elArusKas.style.color = r.arusKasBersihBulan >= 0 ? "#63F5B0" : "#FF9AA4";
+
+      document.getElementById("berandaSkorKesehatan").textContent = k.lengkap ? k.skorTotal : "—";
+      document.getElementById("berandaStatusKesehatan").textContent = k.kategori;
+      document.getElementById("progresSkorKesehatan").style.width = (k.lengkap ? k.skorTotal : 0) + "%";
+      document.getElementById("berandaKeteranganKesehatan").textContent = k.keterangan;
+      document.getElementById("berandaRekomendasiKesehatan").textContent = k.rekomendasi;
+
+      document.getElementById("berandaTotalAset").textContent = formatRupiah(r.totalAset);
+      document.getElementById("berandaAsetLikuid").textContent = formatRupiah(r.totalAsetLikuid);
+      document.getElementById("berandaTotalLiabilitas").textContent = formatRupiah(r.totalLiabilitas);
+      document.getElementById("berandaKekayaanBersih").textContent = formatRupiah(r.kekayaanBersih);
+
+      document.getElementById("berandaPersenDD").textContent = r.persenDD.toFixed(0) + "%";
+      document.getElementById("progresDD").style.width = r.persenDD + "%";
+      document.getElementById("berandaDetailDD").textContent = `Saldo ${formatRupiah(r.saldoDD)} dari target ${formatRupiah(r.targetDD)} (Kurang ${formatRupiah(r.kekuranganDD)})`;
+
+      if (r.targetBerikutnya) {
+        document.getElementById("berandaJudulTargetLikuid").textContent = `Target Berikutnya: ${r.targetBerikutnya.nama} (${formatRupiah(r.targetBerikutnya.nominal)})`;
+        document.getElementById("berandaPersenTargetLikuid").textContent = r.persenTargetBerikutnya.toFixed(1) + "%";
+        document.getElementById("progresTargetLikuid").style.width = r.persenTargetBerikutnya + "%";
+        document.getElementById("berandaDetailTargetLikuid").textContent = `Aset likuid ${formatRupiah(r.totalAsetLikuid)} • Kekurangan ${formatRupiah(r.kekuranganTargetBerikutnya)}`;
+      } else {
+        document.getElementById("berandaJudulTargetLikuid").textContent = "Target 10 (Rp100.000.000.000) Tercapai!";
+        document.getElementById("berandaPersenTargetLikuid").textContent = "100%";
+        document.getElementById("progresTargetLikuid").style.width = "100%";
+        document.getElementById("berandaDetailTargetLikuid").textContent = `Aset likuid ${formatRupiah(r.totalAsetLikuid)}`;
+      }
+
+      if (targetTerakhirTercapaiCount !== null && r.targetTercapai.length > targetTerakhirTercapaiCount) {
+        const kotak = document.getElementById("kotakTargetLikuidBeranda");
+        kotak.classList.remove("animasi-target");
+        void kotak.offsetWidth;
+        kotak.classList.add("animasi-target");
+        tampilkanToast(`Target Aset Likuid Tingkat ${r.targetTercapai.length} tercapai!`);
+      }
+      targetTerakhirTercapaiCount = r.targetTercapai.length;
+
+      const modePeriode = document.getElementById("periodeBeranda").value;
+      document.getElementById("wadahRentangBeranda").style.display = modePeriode === "rentang" ? "grid" : "none";
+
+      const trxBeranda = getTransaksiTersaringBeranda().slice(0, 8);
+      document.getElementById("daftarTransaksiBeranda").innerHTML = trxBeranda.length
+        ? trxBeranda.map(t => `
+            <div class="item-baris" onclick="lihatDetailTransaksi('${t.id}')">
+              <div class="item-atas">
+                <div>
+                  <strong>${t.kategori || t.jenis}</strong>
+                  <div class="teks-redup">${t.tanggal} • ${t.catatan || "-"}</div>
+                </div>
+                <div class="${t.jenis === "pemasukan" ? "hijau" : (t.jenis === "pengeluaran" ? "merah" : "biru")}" style="font-weight:800;">
+                  ${t.jenis === "pemasukan" ? "+" : (t.jenis === "pengeluaran" ? "−" : "⇄")} ${formatRupiah(t.nominal)}
+                </div>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="teks-redup">Belum ada transaksi pada periode ini.</div>`;
+
+      renderTransaksi();
+      renderAsetDanPortofolio();
+
+      document.getElementById("analisisTotalMasuk").textContent = formatRupiah(r.pemasukanBulan);
+      document.getElementById("analisisTotalKeluar").textContent = formatRupiah(r.pengeluaranBulan);
+      const elBersihAnalisis = document.getElementById("analisisArusKasBersih");
+      elBersihAnalisis.textContent = formatRupiah(r.arusKasBersihBulan);
+      elBersihAnalisis.className = "nilai-metrik " + (r.arusKasBersihBulan >= 0 ? "hijau" : "merah");
+
+      renderGrafikArusKas();
+
+      document.getElementById("rincianSkorKesehatan").innerHTML = k.lengkap
+        ? k.komponen.map(c => `
+            <div class="item-baris">
+              <div class="item-atas">
+                <strong>${c.nama}</strong>
+                <span class="lencana lencana-biru">${c.nilai} / ${c.maks}</span>
+              </div>
+              <div class="teks-redup">${c.alasan}</div>
+            </div>
+          `).join("")
+        : `<div class="teks-redup">${k.keterangan}</div>`;
+
+            const wawasan = [];
+      if (r.arusKasBersihBulan < 0) wawasan.push({ badge: "lencana-merah", teks: "Arus kas bulan ini negatif: pengeluaran lebih besar dari pemasukan." });
+      if (r.arusKasBersihBulan > 0) wawasan.push({ badge: "lencana-hijau", teks: `Arus kas bulan ini positif sebesar ${formatRupiah(r.arusKasBersihBulan)}.` });
+      if (r.targetDD > 0 && r.persenDD < 100) wawasan.push({ badge: "lencana-oranye", teks: `Dana darurat belum mencapai target (${r.persenDD.toFixed(0)}%).` });
+      if (r.totalLiabilitas > 0 && r.totalAset > 0 && (r.totalLiabilitas / r.totalAset) > 0.4) {
+        wawasan.push({ badge: "lencana-oranye", teks: "Beban liabilitas relatif tinggi terhadap total aset." });
+      }
+      if (r.totalAsetLikuid > 0) wawasan.push({ badge: "lencana-biru", teks: `Total aset likuid terpantau ${formatRupiah(r.totalAsetLikuid)}.` });
+      if (wawasan.length === 0) wawasan.push({ badge: "lencana-biru", teks: "Catat transaksi atau aset untuk memunculkan wawasan otomatis." });
+
+      document.getElementById("daftarWawasanOtomatis").innerHTML = wawasan
+        .map(w => `<div class="item-baris"><span class="lencana ${w.badge}">${w.teks}</span></div>`)
+        .join("");
+
+      renderLaporan();
+
+      document.getElementById("daftarAkun").innerHTML = p.akun.map(a => `
+        <div class="item-baris">
+          <div class="item-atas">
+            <div>
+              <strong>${a.nama}</strong>
+              <div class="teks-redup">${a.jenis} • ${a.keterangan || "Tanpa keterangan"}</div>
+            </div>
+            <div style="font-weight:800;">${formatRupiah(a.saldoSaatIni)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("totalSisaLiabilitas").textContent = formatRupiah(r.totalLiabilitas);
+      document.getElementById("daftarLiabilitas").innerHTML = p.liabilitas.length
+        ? p.liabilitas.map(l => `
+            <div class="item-baris">
+              <div class="item-atas">
+                <div>
+                  <strong>${l.nama}</strong>
+                  <div class="teks-redup">${l.kategori} • Tempo: ${l.tanggalJatuhTempo || "-"}</div>
+                </div>
+                <div class="oranye" style="font-weight:800;">${formatRupiah(l.sisaKewajiban)}</div>
+              </div>
+              <div class="baris-tombol" style="margin-top:6px;">
+                <button class="tombol tombol-kecil tombol-biru" onclick="bukaModalBayarLiabilitas('${l.id}')">Catat Pembayaran</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="teks-redup">Belum ada liabilitas tercatat.</div>`;
+
+      document.getElementById("ddSaldo").textContent = formatRupiah(r.saldoDD);
+      document.getElementById("ddTarget").textContent = formatRupiah(r.targetDD);
+      document.getElementById("ddKekurangan").textContent = formatRupiah(r.kekuranganDD);
+      document.getElementById("ddDayaTahan").textContent = r.dayaTahanBulan.toFixed(1) + " bulan";
+      if (document.activeElement !== document.getElementById("inputTargetDD")) {
+        document.getElementById("inputTargetDD").value = p.danaDarurat.target || "";
+      }
+      if (document.activeElement !== document.getElementById("inputWajibBulananDD")) {
+        document.getElementById("inputWajibBulananDD").value = p.danaDarurat.pengeluaranWajibBulanan || "";
+      }
+      document.getElementById("riwayatDanaDarurat").innerHTML = p.danaDarurat.riwayat.length
+        ? p.danaDarurat.riwayat.map(item => `
+            <div class="item-baris">
+              <div class="item-atas">
+                <span>${item.mode === "tambah" ? "Penambahan" : "Penarikan"} (${item.tanggal})</span>
+                <strong class="${item.mode === "tambah" ? "hijau" : "oranye"}">${item.mode === "tambah" ? "+" : "−"}${formatRupiah(item.nominal)}</strong>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="teks-redup">Belum ada riwayat dana darurat.</div>`;
+
+      const bulanAktif = hariIniISO().slice(0, 7);
+      document.getElementById("daftarAnggaran").innerHTML = p.anggaran.length
+        ? p.anggaran.map(ang => {
+            const terpakai = p.transaksi
+              .filter(t => t.jenis === "pengeluaran" && t.kategori === ang.kategori && (t.tanggal || "").startsWith(ang.bulan || bulanAktif))
+              .reduce((s, t) => s + (Number(t.nominal) || 0), 0);
+            const persen = ang.batas > 0 ? (terpakai / ang.batas) * 100 : 0;
+            const sisa = (ang.batas || 0) - terpakai;
+            let warnaBar = "var(--biru)";
+            let labelPeringatan = "";
+            if (persen > 100) { warnaBar = "var(--merah)"; labelPeringatan = '<span class="lencana lencana-merah">Melebihi 100%</span>'; }
+            else if (persen >= 90) { warnaBar = "var(--oranye)"; labelPeringatan = '<span class="lencana lencana-oranye">Mencapai ≥ 90%</span>'; }
+            else if (persen >= 75) { warnaBar = "var(--oranye)"; labelPeringatan = '<span class="lencana lencana-oranye">Mencapai ≥ 75%</span>'; }
+
+            return `
+              <div class="item-baris">
+                <div class="item-atas">
+                  <div><strong>${ang.kategori}</strong> <span class="teks-redup">(${ang.bulan})</span></div>
+                  ${labelPeringatan}
+                </div>
+                <div class="bilah-progres"><div class="isi-progres" style="width:${Math.min(100, persen)}%; background:${warnaBar};"></div></div>
+                <div class="teks-redup">Terpakai ${formatRupiah(terpakai)} / ${formatRupiah(ang.batas)} (${persen.toFixed(0)}%) • Sisa ${formatRupiah(sisa)}</div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="teks-redup">Belum ada anggaran bulanan diatur.</div>`;
+
+      document.getElementById("targetLikuidNilaiSaatIni").textContent = formatRupiah(r.totalAsetLikuid);
+      document.getElementById("targetLikuidRingkasanTingkat").textContent = `Tercapai saat ini: ${r.targetTercapai.length} dari 10 tingkatan`;
+      document.getElementById("daftar10TargetLikuid").innerHTML = TARGET_ASET_LIKUID.map(t => {
+        const tercapai = r.totalAsetLikuid >= t.nominal;
+        const adalahBerikutnya = r.targetBerikutnya && r.targetBerikutnya.tingkat === t.tingkat;
+        const riw = p.riwayatTargetLikuid[t.tingkat];
+        return `
+          <div class="tingkat-target ${tercapai ? "tercapai" : ""} ${adalahBerikutnya ? "aktif" : ""}">
+            <div>
+              <strong>${t.nama}: ${formatRupiah(t.nominal)}</strong>
+              <div class="teks-redup">${riw ? `Riwayat tercapai: ${riw.tanggalTercapai}` : "Belum tercapai"}</div>
+            </div>
+            <span class="lencana ${tercapai ? "lencana-hijau" : (adalahBerikutnya ? "lencana-biru" : "lencana-oranye")}">
+              ${tercapai ? "Tercapai" : (adalahBerikutnya ? "Target Aktif" : "Terkunci")}
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      renderGrafikKekayaan();
+      document.getElementById("daftarRiwayatKekayaan").innerHTML = p.riwayatKekayaan.length
+        ? [...p.riwayatKekayaan].reverse().map(d => `
+            <div class="item-baris">
+              <div class="item-atas">
+                <strong>${d.tanggal}</strong>
+                <strong>${formatRupiah(d.kekayaanBersih)}</strong>
+              </div>
+              <div class="teks-redup">Aset ${formatRupiah(d.totalAset)} • Likuid ${formatRupiah(d.totalAsetLikuid)} • Liabilitas ${formatRupiah(d.totalLiabilitas)}</div>
+            </div>
+          `).join("")
+        : `<div class="teks-redup">Klik "Rekam Snapshot" untuk menyimpan riwayat kekayaan berkala.</div>`;
+
+      document.getElementById("profilNama").value = p.nama;
+      document.getElementById("profilPin").value = p.pin || "";
+      document.getElementById("daftarKategoriKustom").innerHTML = p.kategoriKustom.length
+        ? p.kategoriKustom.map(c => `
+            <div class="item-baris">
+              <div class="item-atas">
+                <span><strong>${c.nama}</strong> (${c.jenis})</span>
+                <button class="tombol tombol-kecil tombol-merah" onclick="hapusKategoriKustom('${c.id}')">Hapus</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="teks-redup">Belum ada kategori kustom.</div>`;
+    }
+
+    function renderTransaksi() {
+      const p = getProfil();
+      const semuaKat = [...new Set([...KATEGORI_PEMASUKAN_BAWAAN, ...KATEGORI_PENGELUARAN_BAWAAN, ...p.kategoriKustom.map(k => k.nama)])];
+      const selKat = document.getElementById("filterKategoriTransaksi");
+      const nilaiKatSaatIni = selKat.value;
+      selKat.innerHTML = `<option value="semua">Semua Kategori</option>` + semuaKat.map(k => `<option value="${k}">${k}</option>`).join("");
+      if ([...selKat.options].some(o => o.value === nilaiKatSaatIni)) selKat.value = nilaiKatSaatIni;
+
+      const kataKunci = (document.getElementById("cariTransaksi").value || "").toLowerCase().trim();
+      const katFilter = selKat.value;
+      const jenisFilter = document.getElementById("filterJenisTransaksi").value;
+      const tglAwal = document.getElementById("filterTglAwal").value;
+      const tglAkhir = document.getElementById("filterTglAkhir").value;
+
+      const hasil = p.transaksi.filter(t => {
+        if (jenisFilter !== "semua" && t.jenis !== jenisFilter) return false;
+        if (katFilter !== "semua" && t.kategori !== katFilter) return false;
+        if (tglAwal && (t.tanggal || "") < tglAwal) return false;
+        if (tglAkhir && (t.tanggal || "") > tglAkhir) return false;
+        if (kataKunci) {
+          const gabung = `${t.kategori || ""} ${t.catatan || ""} ${t.keteranganTambahan || ""} ${t.jenis || ""}`.toLowerCase();
+          if (!gabung.includes(kataKunci)) return false;
+        }
+        return true;
+      });
+
+         document.getElementById("jumlahHasilTransaksi").textContent = `${hasil.length} data`;
+      document.getElementById("daftarTransaksiLengkap").innerHTML = hasil.length
+        ? hasil.map(t => `
+            <div class="item-baris">
+              <div class="item-atas">
+                <div onclick="lihatDetailTransaksi('${t.id}')" style="cursor:pointer; flex:1;">
+                  <strong>${t.kategori || t.jenis}</strong>
+                  <div class="teks-redup">${t.tanggal} • ${t.catatan || "Tanpa catatan"}</div>
+                </div>
+                <div class="${t.jenis === "pemasukan" ? "hijau" : (t.jenis === "pengeluaran" ? "merah" : "biru")}" style="font-weight:800;">
+                  ${t.jenis === "pemasukan" ? "+" : (t.jenis === "pengeluaran" ? "−" : "⇄")} ${formatRupiah(t.nominal)}
+                </div>
+              </div>
+              <div class="baris-tombol">
+                ${t.jenis !== "transfer" ? `<button class="tombol tombol-kecil tombol-sekunder" onclick="bukaModalTransaksi('${t.jenis}', '${t.id}')">Ubah</button>` : ""}
+                <button class="tombol tombol-kecil tombol-merah" onclick="hapusTransaksi('${t.id}')">Hapus</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="teks-redup">Tidak ada transaksi yang cocok dengan filter.</div>`;
+    }
+
+    function renderAsetDanPortofolio() {
+      const p = getProfil();
+      renderDonatAlokasiTriv();
+
+      const kelasFilter = document.getElementById("filterKelasAset").value;
+      const totalPortofolioSemua = p.aset.reduce((s, a) => s + ((Number(a.jumlah) || 0) * (Number(a.hargaPasar) || 0)), 0);
+      const asetTersaring = p.aset.filter(a => kelasFilter === "semua" || a.kelas === kelasFilter);
+
+      const totalNilai = asetTersaring.reduce((s, a) => s + ((Number(a.jumlah) || 0) * (Number(a.hargaPasar) || 0)), 0);
+      const totalModal = asetTersaring.reduce((s, a) => s + (Number(a.totalModal) || 0), 0);
+      const untungRugi = totalNilai - totalModal;
+      const persenUR = totalModal > 0 ? (untungRugi / totalModal) * 100 : 0;
+
+      document.getElementById("portofolioTotalNilaiHero").textContent = formatRupiah(totalNilai);
+      document.getElementById("portofolioTotalModal").textContent = formatRupiah(totalModal);
+      const elUR = document.getElementById("portofolioUntungRugi");
+      elUR.textContent = `${untungRugi >= 0 ? "+" : ""}${formatRupiah(untungRugi)} (${persenUR >= 0 ? "+" : ""}${persenUR.toFixed(1)}%)`;
+      elUR.style.color = untungRugi >= 0 ? "#63F5B0" : "#FF9AA4";
+
+      document.getElementById("daftarAset").innerHTML = asetTersaring.length
+        ? asetTersaring.map((a, idx) => {
+            const nilaiPasar = (Number(a.jumlah) || 0) * (Number(a.hargaPasar) || 0);
+            const modal = Number(a.totalModal) || 0;
+            const ur = nilaiPasar - modal;
+            const porsi = totalPortofolioSemua > 0 ? (nilaiPasar / totalPortofolioSemua) * 100 : 0;
+            const warna = warnaUnikAset(a, idx);
+            const inisial = (a.simbol || a.nama || "AS").slice(0, 4);
+            const teks24j = typeof a.perubahan24j === "number"
+              ? ` • 24j: <span class="${a.perubahan24j >= 0 ? "hijau" : "merah"}">${a.perubahan24j >= 0 ? "+" : ""}${a.perubahan24j.toFixed(2)}%</span>`
+              : "";
+
+            return `
+              <div class="item-baris" style="border-left: 4px solid ${warna};">
+                <div class="item-atas">
+                  <div style="display:flex; gap:10px; align-items:flex-start; min-width:0; flex:1;">
+                    <span class="ikon-aset-bulat" style="background:${warna};">${inisial}</span>
+                    <div style="min-width:0; flex:1;">
+                      <strong>${a.nama} ${a.simbol ? `(${a.simbol})` : ""}</strong>
+                      <div class="teks-redup">${a.kelas.toUpperCase()} • ${a.jumlah} unit • ${formatRupiah(a.hargaPasar)}${teks24j}</div>
+                      <div class="teks-redup">Alokasi: <strong>${porsi.toFixed(2)}%</strong> • ${a.sumberHarga || "Manual"}</div>
+                      <div class="teks-redup">Update: ${a.diperbaruiPada || "-"}</div>
+                    </div>
+                  </div>
+                  <div style="text-align:right; flex-shrink:0;">
+                    <div style="font-weight:800;">${formatRupiah(nilaiPasar)}</div>
+                    <div class="${ur >= 0 ? "hijau" : "merah"}" style="font-size:0.78rem; font-weight:700;">
+                      ${ur >= 0 ? "+" : ""}${formatRupiah(ur)}
+                    </div>
+                  </div>
+                </div>
+                <div class="bilah-progres" style="height:5px; margin:4px 0;">
+                  <div class="isi-progres" style="width:${Math.min(100, porsi)}%; background:${warna};"></div>
+                </div>
+                <div class="baris-tombol">
+                  ${a.kelas !== "lainnya" ? `<button class="tombol tombol-kecil tombol-biru" onclick="perbaruiSatuAsetAPI('${a.id}')">↻ Harga API</button>` : ""}
+                  <button class="tombol tombol-kecil tombol-sekunder" onclick="perbaruiHargaManualAset('${a.id}')">Input Manual</button>
+                  <button class="tombol tombol-kecil tombol-merah" onclick="hapusAset('${a.id}')">Hapus</button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="teks-redup">Belum ada aset tercatat pada kategori ini.</div>`;
+
+      document.getElementById("daftarPantauan").innerHTML = p.pantauan.length
+        ? p.pantauan.map(item => `
+            <div class="item-baris">
+              <div class="item-atas">
+                <div>
+                  <strong>${item.nama} ${item.simbol ? `(${item.simbol})` : ""}</strong>
+                  <div class="teks-redup">Harga: ${item.harga > 0 ? formatRupiah(item.harga) : "Data tidak tersedia"} • ${item.sumber || "-"}</div>
+                  <div class="teks-redup">Update: ${item.diperbaruiPada || "-"}</div>
+                </div>
+                <button class="tombol tombol-kecil tombol-merah" onclick="hapusPantauan('${item.id}')">Hapus</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="teks-redup">Belum ada aset di daftar pantauan.</div>`;
+    }
+
+    terapkanTema();
+    renderSemua();
+  </script>
+</body>
+</html>
